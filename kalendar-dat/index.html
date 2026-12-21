@@ -35,9 +35,9 @@
 
     body {
       margin: 0;
-      padding: 48px var(--pad-x) 88px;
+      padding: 64px var(--pad-x) 88px;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 15px;
+      font-size: 16px;
       line-height: 1.6;
       background: var(--paper);
       color: var(--ink2);
@@ -122,18 +122,20 @@
 
     h1 {
       font-family: 'Lora', Georgia, serif;
-      font-weight: 500;
-      font-size: clamp(28px, 3.6vw, 42px);
-      line-height: 1.18;
+      font-weight: 400;
+      font-size: clamp(44px, 5.4vw, 72px);
+      line-height: 1.06;
       color: var(--ink);
-      margin: 0 0 12px;
-      letter-spacing: -0.01em;
+      margin: 0 0 20px;
+      letter-spacing: -0.02em;
+      text-wrap: pretty;
     }
 
     .subtitle {
-      font-size: 16px;
-      color: var(--mute);
-      max-width: 780px;
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--ink2);
+      max-width: 72ch;
       margin: 0;
     }
 
@@ -192,85 +194,48 @@
       margin-left: 5px;
     }
 
-    /* KPI Row */
+    /* KPI Row (matching .metrics-strip in common.css) */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
+      gap: 24px;
+      padding: 26px 0;
+      border-top: 1.5px solid var(--rule);
+      border-bottom: 1px solid var(--hair);
+      margin-bottom: 36px;
     }
 
     .kpi-card {
-      background: #FFFFFF;
-      border: 1px solid var(--hair);
-      padding: 20px 22px;
+      padding: 0;
     }
 
     .kpi-value {
       font-family: 'Lora', Georgia, serif;
-      font-size: clamp(24px, 2.4vw, 32px);
-      font-weight: 500;
+      font-size: 44px;
+      font-weight: 400;
       color: var(--accent-text);
-      line-height: 1.15;
-      margin-bottom: 6px;
+      line-height: 1;
+      margin-bottom: 8px;
     }
 
     .kpi-value.kpi-date {
-      font-size: clamp(18px, 1.8vw, 22px);
-      line-height: 1.3;
+      font-size: 32px;
+      line-height: 1.15;
     }
 
     .kpi-label {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--ink);
       margin-bottom: 2px;
     }
 
     .kpi-sub {
-      font-size: 12.5px;
-      color: var(--mute);
-      line-height: 1.45;
-    }
-
-    /* Thematic Years Band */
-    .thematic-band {
-      background: var(--band);
-      border-left: 3px solid var(--accent);
-      padding: 16px 22px;
-      margin-bottom: 28px;
-    }
-
-    .thematic-title {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: tabular-nums;
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent-text);
-      margin: 0 0 10px;
-      font-weight: 500;
-    }
-
-    .thematic-list {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px 24px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .thematic-list li {
       font-size: 13.5px;
-      line-height: 1.45;
-      color: var(--ink2);
+      color: var(--mute);
+      line-height: 1.4;
     }
 
-    .thematic-list strong {
-      color: var(--ink);
-      display: block;
-      font-weight: 600;
-    }
 
     /* Controls Panel */
     .controls {
@@ -442,17 +407,17 @@
 
     /* Month group heading */
     .month-section {
-      margin-bottom: 40px;
+      margin-bottom: 56px;
     }
 
     .month-heading {
       font-family: 'Lora', Georgia, serif;
-      font-size: 22px;
-      font-weight: 500;
+      font-size: clamp(30px, 3.2vw, 40px);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      line-height: 1.12;
       color: var(--ink);
-      margin: 0 0 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--rule);
+      margin: 0 0 18px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -460,18 +425,19 @@
 
     .month-heading span {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: tabular-nums;
-      font-size: 12px;
+      font-size: 14px;
       color: var(--mute);
       font-weight: 400;
     }
 
-    /* Editorial Table */
+    /* Editorial Table (matching common.css) */
     table {
       width: 100%;
       border-collapse: collapse;
-      background: #FFFFFF;
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
+      border-top: 1.5px solid var(--rule);
+      border-bottom: 1px solid var(--hair);
+      font-size: 16px;
+      line-height: 1.6;
     }
 
     thead th.col-cat {
@@ -481,7 +447,7 @@
     thead th {
       background: var(--band);
       color: var(--ink);
-      font-weight: 600;
+      font-weight: 500;
       font-size: 13px;
       text-align: left;
       padding: 14px 18px;
@@ -490,11 +456,11 @@
     }
 
     tbody td {
-      padding: 18px 18px;
+      padding: 22px 18px;
       border-bottom: 1px solid var(--hair);
       vertical-align: top;
-      font-size: 14.5px;
-      line-height: 1.55;
+      font-size: 16px;
+      line-height: 1.6;
       color: var(--ink2);
     }
 
@@ -503,10 +469,10 @@
     }
 
     .col-date {
-      width: 148px;
+      width: 158px;
       white-space: nowrap;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: tabular-nums;
-      font-size: 13px;
+      font-size: 14.5px;
       color: var(--accent-text);
       font-weight: 500;
     }
@@ -516,19 +482,18 @@
     }
 
     .col-cat {
-      width: 190px;
+      width: 210px;
       text-align: right;
     }
 
     .cat-tag {
       display: inline-block;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: tabular-nums;
-      font-size: 11px;
-      letter-spacing: 0.02em;
+      font-size: 12.5px;
       color: var(--accent-text);
       background: var(--band);
-      padding: 3px 8px;
-      margin-bottom: 4px;
+      padding: 4px 10px;
+      white-space: nowrap;
     }
 
     .meta-badges {
@@ -540,8 +505,8 @@
 
     .pill {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: tabular-nums;
-      font-size: 11px;
-      padding: 2px 7px;
+      font-size: 12px;
+      padding: 3px 8px;
       border: 1px solid var(--hair);
       color: var(--mute);
       background: var(--paper);
@@ -751,11 +716,6 @@
       </div>
     </section>
 
-    <section class="thematic-band" id="thematic-band" aria-label="Тематические годы">
-      <div class="thematic-title" id="thematic-title">Тематические рамки 2027 года</div>
-      <ul class="thematic-list" id="thematic-list"></ul>
-    </section>
-
     <section class="controls" aria-label="Фильтры и поиск">
       <div class="month-strip" id="month-strip" role="tablist" aria-label="Фильтр по месяцам"></div>
 
@@ -874,9 +834,6 @@
     const resetBtn = document.getElementById("reset-btn");
     const resultsMeta = document.getElementById("results-meta");
     const calendarRoot = document.getElementById("calendar-root");
-    const thematicBand = document.getElementById("thematic-band");
-    const thematicTitle = document.getElementById("thematic-title");
-    const thematicList = document.getElementById("thematic-list");
 
     function escapeHtml(str) {
       return String(str)
@@ -922,19 +879,6 @@
         const active = y === state.year ? "active" : "";
         return `<button type="button" class="year-btn ${active}" data-year="${y}">${y}<span class="badge-count">${cnt > 0 ? cnt : "скоро"}</span></button>`;
       }).join("");
-    }
-
-    function renderThematic() {
-      const data = CALENDAR_DATA[state.year];
-      if (!data.thematic || !data.thematic.length) {
-        thematicBand.style.display = "none";
-        return;
-      }
-      thematicBand.style.display = "";
-      thematicTitle.textContent = `Тематические рамки ${state.year} года`;
-      thematicList.innerHTML = data.thematic.map(item =>
-        `<li><strong>${escapeHtml(item.label)}</strong>${escapeHtml(item.desc)}</li>`
-      ).join("");
     }
 
     function renderMonths(events) {
@@ -1078,7 +1022,6 @@
       const allEvents = CALENDAR_DATA[state.year].events;
       const filtered = getFilteredEvents(allEvents);
       renderYears();
-      renderThematic();
       renderMonths(allEvents);
       renderCategories();
       renderKpis(allEvents, filtered);
