@@ -474,6 +474,10 @@
       border-bottom: 1px solid var(--rule);
     }
 
+    thead th.col-cat {
+      text-align: right;
+    }
+
     thead th {
       background: var(--band);
       color: var(--ink);
@@ -499,7 +503,7 @@
     }
 
     .col-date {
-      width: 132px;
+      width: 148px;
       white-space: nowrap;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: tabular-nums;
       font-size: 13px;
@@ -508,17 +512,12 @@
     }
 
     .col-title {
-      width: 48%;
       color: var(--ink);
     }
 
     .col-cat {
-      width: 170px;
-    }
-
-    .col-format {
-      color: var(--mute);
-      font-size: 13.5px;
+      width: 190px;
+      text-align: right;
     }
 
     .cat-tag {
@@ -552,12 +551,6 @@
       border-color: #D9BFC5;
       color: var(--accent-text);
       background: #FDF7F8;
-    }
-
-    .pill-short {
-      border-color: #BBD8C5;
-      color: var(--link);
-      background: #F4FAF6;
     }
 
     /* Empty / Future Year State */
@@ -687,9 +680,8 @@
       .col-cat {
         margin-bottom: 10px;
       }
-      .col-format {
-        padding-top: 10px;
-        border-top: 1px dashed var(--hair);
+      .col-cat {
+        text-align: left;
       }
     }
 
@@ -736,7 +728,7 @@
 
     <header>
       <h1>Календарь памятных и юбилейных дат</h1>
-      <p class="subtitle">Справочный календарь литературных, исторических, научных и культурных юбилеев для планирования мероприятий Русского центра в Бельцах на 2027–2031 годы.</p>
+      <p class="subtitle">Литературные, исторические, научные и культурные юбилеи на 2027–2031 годы.</p>
     </header>
 
     <nav class="year-bar" aria-label="Выбор года" id="year-bar"></nav>
@@ -776,7 +768,6 @@
           <input type="search" id="search-input" class="search-input" placeholder="Поиск по фамилии, произведению или теме (например: Пушкин, Дога, спутник)..." aria-label="Поиск по календарю">
         </div>
         <button type="button" class="toggle-btn" id="toggle-major" aria-pressed="false">Только круглые (50, 100…)</button>
-        <button type="button" class="toggle-btn" id="toggle-short" aria-pressed="false">Сокращённый план (30)</button>
         <button type="button" class="reset-btn" id="reset-btn">Сбросить</button>
       </div>
     </section>
@@ -872,7 +863,6 @@
       month: 0,
       category: "all",
       onlyMajor: false,
-      onlyShortPlan: false,
       query: ""
     };
 
@@ -881,7 +871,6 @@
     const catChips = document.getElementById("cat-chips");
     const searchInput = document.getElementById("search-input");
     const toggleMajor = document.getElementById("toggle-major");
-    const toggleShort = document.getElementById("toggle-short");
     const resetBtn = document.getElementById("reset-btn");
     const resultsMeta = document.getElementById("results-meta");
     const calendarRoot = document.getElementById("calendar-root");
@@ -903,9 +892,8 @@
         if (state.month !== 0 && ev.month !== state.month) return false;
         if (state.category !== "all" && ev.category !== state.category) return false;
         if (state.onlyMajor && !ev.isMajor) return false;
-        if (state.onlyShortPlan && !ev.inShortPlan) return false;
         if (q) {
-          const hay = (ev.title + " " + ev.dateLabel + " " + ev.format + " " + (CAT_MAP[ev.category] || "")).toLowerCase();
+          const hay = (ev.title + " " + ev.dateLabel + " " + (CAT_MAP[ev.category] || "")).toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -932,7 +920,7 @@
       yearBar.innerHTML = '<span class="year-label">Год:</span>' + years.map(y => {
         const cnt = CALENDAR_DATA[y].events.length;
         const active = y === state.year ? "active" : "";
-        return `<button type="button" class="year-btn ${active}" data-year="${y}">${y}<span class="badge-count">${cnt > 0 ? cnt : "план"}</span></button>`;
+        return `<button type="button" class="year-btn ${active}" data-year="${y}">${y}<span class="badge-count">${cnt > 0 ? cnt : "скоро"}</span></button>`;
       }).join("");
     }
 
@@ -1041,7 +1029,6 @@
         const rowsHtml = list.map(ev => {
           const badges = [];
           if (ev.isMajor) badges.push('<span class="pill pill-major">Круглый юбилей</span>');
-          if (ev.inShortPlan) badges.push('<span class="pill pill-short">Сокращённый план</span>');
           const badgesHtml = badges.length ? `<div class="meta-badges">${badges.join("")}</div>` : "";
           return `
             <tr>
@@ -1051,7 +1038,6 @@
                 ${badgesHtml}
               </td>
               <td class="col-cat"><span class="cat-tag">${escapeHtml(CAT_MAP[ev.category] || ev.category)}</span></td>
-              <td class="col-format">${escapeHtml(ev.format)}</td>
             </tr>
           `;
         }).join("");
@@ -1065,7 +1051,6 @@
                   <th class="col-date">Дата</th>
                   <th class="col-title">Юбилейная / памятная дата</th>
                   <th class="col-cat">Область</th>
-                  <th class="col-format">Рекомендуемый формат</th>
                 </tr>
               </thead>
               <tbody>${rowsHtml}</tbody>
@@ -1086,8 +1071,6 @@
       searchInput.value = "";
       toggleMajor.classList.remove("active");
       toggleMajor.setAttribute("aria-pressed", "false");
-      toggleShort.classList.remove("active");
-      toggleShort.setAttribute("aria-pressed", "false");
       renderAll();
     }
 
@@ -1135,13 +1118,6 @@
       state.onlyMajor = !state.onlyMajor;
       toggleMajor.classList.toggle("active", state.onlyMajor);
       toggleMajor.setAttribute("aria-pressed", String(state.onlyMajor));
-      renderAll();
-    });
-
-    toggleShort.addEventListener("click", () => {
-      state.onlyShortPlan = !state.onlyShortPlan;
-      toggleShort.classList.toggle("active", state.onlyShortPlan);
-      toggleShort.setAttribute("aria-pressed", String(state.onlyShortPlan));
       renderAll();
     });
 
