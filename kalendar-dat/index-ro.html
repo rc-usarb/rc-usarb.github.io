@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendarul datelor memorabile și aniversare · 2027–2031 · Centrul Rus din Bălți</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FAFAFA;
+      --band: #F0F0EF;
+      --ink: #191A1A;
+      --ink2: #2E3030;
+      --mute: #5E6362;
+      --hair: #E3E4E3;
+      --rule: #C5C7C6;
+      --accent: #7A1F33;
+      --accent-text: #7A1F33;
+      --link: #166935;
+      --link-hover: #0E4723;
+      --pad-x: clamp(24px, 8vw, 112px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      color: var(--ink2);
+    }
+
+    body {
+      margin: 0;
+      padding: 64px var(--pad-x) 88px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      background: var(--paper);
+      color: var(--ink2);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* Top bar */
+    .doc-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hair);
+      margin-bottom: 36px;
+      font-size: 13px;
+    }
+
+    .eyebrow {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      font-weight: 500;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .lang-switch {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      font-weight: 500;
+      color: var(--mute);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-switch strong {
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .lang-switch a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .lang-switch a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .top-link {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+      transition: color 0.16s ease;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .btn-link {
+      background: none;
+      border: 1px solid var(--rule);
+      padding: 6px 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--link);
+      cursor: pointer;
+      transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .btn-link:hover {
+      color: var(--link-hover);
+      border-color: var(--link-hover);
+      background: #FFFFFF;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(44px, 5.4vw, 72px);
+      line-height: 1.06;
+      color: var(--ink);
+      margin: 0 0 20px;
+      letter-spacing: -0.02em;
+      text-wrap: pretty;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--ink2);
+      max-width: 72ch;
+      margin: 0;
+    }
+
+    /* Year switcher */
+    .year-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 28px 0 28px;
+    }
+
+    .year-label {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--mute);
+      margin-right: 8px;
+    }
+
+    .year-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 7px 16px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--link);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .year-btn:hover {
+      color: var(--link-hover);
+      border-color: var(--rule);
+      background: #FFFFFF;
+    }
+
+    .year-btn.active {
+      color: #FFFFFF;
+      background: var(--link);
+      border-color: var(--link);
+    }
+
+    .year-btn.active:hover {
+      background: var(--link-hover);
+      border-color: var(--link-hover);
+    }
+
+    .year-btn .badge-count {
+      font-size: 11px;
+      opacity: 0.8;
+      margin-left: 5px;
+    }
+
+    /* KPI Row (matching .metrics-strip in common.css) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      padding: 26px 0;
+      border-top: 1.5px solid var(--rule);
+      border-bottom: 1px solid var(--hair);
+      margin-bottom: 36px;
+    }
+
+    .kpi-card {
+      padding: 0;
+    }
+
+    .kpi-value {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 44px;
+      font-weight: 400;
+      color: var(--accent-text);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .kpi-value.kpi-date {
+      font-size: 32px;
+      line-height: 1.15;
+    }
+
+    .kpi-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .kpi-sub {
+      font-size: 13.5px;
+      color: var(--mute);
+      line-height: 1.4;
+    }
+
+
+    /* Controls Panel */
+    .controls {
+      background: #FFFFFF;
+      border: 1px solid var(--hair);
+      padding: 18px 20px;
+      margin-bottom: 28px;
+    }
+
+    .month-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .month-btn {
+      background: transparent;
+      border: 1px solid var(--hair);
+      padding: 5px 11px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--link);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .month-btn:hover {
+      border-color: var(--link-hover);
+      color: var(--link-hover);
+      background: var(--paper);
+    }
+
+    .month-btn.active {
+      background: var(--link);
+      border-color: var(--link);
+      color: #FFFFFF;
+    }
+
+    .month-btn .m-cnt {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      opacity: 0.78;
+      margin-left: 4px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+    }
+
+    .cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      background: var(--paper);
+      border: 1px solid var(--hair);
+      padding: 5px 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: var(--ink2);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--link);
+      color: var(--link-hover);
+    }
+
+    .chip-btn.active {
+      border-color: var(--link);
+      background: #EEF6F1;
+      color: var(--link-hover);
+      font-weight: 600;
+    }
+
+    .search-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--hair);
+    }
+
+    .search-wrap {
+      flex: 1 1 260px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--link);
+      background: #FFFFFF;
+    }
+
+    .toggle-btn {
+      background: transparent;
+      border: 1px solid var(--rule);
+      padding: 7px 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: var(--link);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .toggle-btn:hover {
+      border-color: var(--link-hover);
+      color: var(--link-hover);
+    }
+
+    .toggle-btn.active {
+      background: var(--link);
+      border-color: var(--link);
+      color: #FFFFFF;
+    }
+
+    .reset-btn {
+      background: none;
+      border: none;
+      padding: 7px 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: var(--mute);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .reset-btn:hover {
+      color: var(--link-hover);
+    }
+
+    /* Results status */
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      color: var(--mute);
+    }
+
+    .results-meta strong {
+      color: var(--ink);
+    }
+
+    /* Month group heading */
+    .month-section {
+      margin-bottom: 56px;
+    }
+
+    .month-heading {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(30px, 3.2vw, 40px);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      line-height: 1.12;
+      color: var(--ink);
+      margin: 0 0 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .month-heading span {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      color: var(--mute);
+      font-weight: 400;
+    }
+
+    /* Editorial Table (matching common.css) */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1.5px solid var(--rule);
+      border-bottom: 1px solid var(--hair);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    thead th.col-cat {
+      text-align: right;
+    }
+
+    thead th {
+      background: var(--band);
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 13px;
+      text-align: left;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: bottom;
+    }
+
+    tbody td {
+      padding: 22px 18px;
+      border-bottom: 1px solid var(--hair);
+      vertical-align: top;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink2);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-date {
+      width: 158px;
+      white-space: nowrap;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: tabular-nums;
+      font-size: 14.5px;
+      color: var(--accent-text);
+      font-weight: 500;
+    }
+
+    .col-title {
+      color: var(--ink);
+    }
+
+    .col-cat {
+      width: 210px;
+      text-align: right;
+    }
+
+    .event-line {
+      margin: 0;
+    }
+
+    .event-line + .event-line {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--hair);
+    }
+
+    .event-prefix {
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin-bottom: 6px;
+    }
+
+    .region-tag {
+      display: block;
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .filter-row + .filter-row {
+      margin-top: 10px;
+    }
+
+    .cat-tag {
+      display: inline-block;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      color: var(--accent-text);
+      background: var(--band);
+      padding: 4px 10px;
+      white-space: nowrap;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .pill {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      padding: 3px 8px;
+      border: 1px solid var(--hair);
+      color: var(--mute);
+      background: var(--paper);
+    }
+
+    .pill-major {
+      border-color: #D9BFC5;
+      color: var(--accent-text);
+      background: #FDF7F8;
+    }
+
+    /* Empty / Future Year State */
+    .empty-state {
+      background: #FFFFFF;
+      border: 1px solid var(--hair);
+      padding: 48px 32px;
+      text-align: center;
+    }
+
+    .empty-state h2 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0 0 10px;
+    }
+
+    .empty-state p {
+      color: var(--mute);
+      max-width: 560px;
+      margin: 0 auto 20px;
+      font-size: 15px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 72px;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px 24px;
+      font-size: 13px;
+      color: var(--mute);
+    }
+
+    /* Floating Navigation Chevrons */
+    .nav-chevrons {
+      position: fixed;
+      right: 20px;
+      bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 90;
+    }
+
+    .nav-chevron {
+      background: none;
+      border: none;
+      padding: 6px;
+      cursor: pointer;
+      color: var(--link);
+      opacity: 0.48;
+      transition: opacity 0.18s ease, color 0.18s ease, transform 0.18s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-chevron:hover {
+      opacity: 1;
+      color: var(--link-hover);
+    }
+
+    .nav-chevron.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Tablet */
+    @media (max-width: 1120px) and (min-width: 861px) {
+      body {
+        padding: 48px 32px 80px;
+      }
+      tbody td, thead th {
+        padding: 16px 12px;
+      }
+      .thematic-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Mobile & Portrait Tablet: Stacked Editorial Cards */
+    @media (max-width: 860px) {
+      body {
+        padding: 28px 18px 72px;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .thematic-list {
+        grid-template-columns: 1fr;
+      }
+      table, thead, tbody, tr, td {
+        display: block;
+        width: 100%;
+      }
+      thead {
+        display: none;
+      }
+      table {
+        border: none;
+        background: transparent;
+      }
+      tbody tr {
+        background: #FFFFFF;
+        border: 1px solid var(--hair);
+        padding: 16px;
+        margin-bottom: 12px;
+      }
+      tbody td {
+        padding: 0;
+        border: none;
+        width: 100% !important;
+      }
+      .col-date {
+        margin-bottom: 6px;
+      }
+      .col-title {
+        margin-bottom: 10px;
+        font-size: 15px;
+      }
+      .col-cat {
+        margin-bottom: 10px;
+      }
+      .col-cat {
+        text-align: left;
+      }
+    }
+
+    /* Print */
+    @media print {
+      body {
+        padding: 0;
+        background: #FFFFFF;
+        color: #000000;
+        font-size: 11pt;
+      }
+      .doc-top .top-actions,
+      .year-bar,
+      .controls,
+      .nav-chevrons {
+        display: none !important;
+      }
+      .kpi-card, .thematic-band, table {
+        border-color: #BFBFBF;
+      }
+      thead th {
+        background: #F2F2F2 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .month-section {
+        break-inside: auto;
+      }
+      tbody tr {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-top">
+      <div class="eyebrow">Centrul Rus din Bălți · rc-usarb</div>
+      <div class="top-actions">
+        <a class="top-link" href="https://slavistica-usarb.github.io/" target="_blank" rel="noopener">Catedra de slavistică · slavistica-usarb</a>
+        <span class="lang-switch" aria-label="Limba paginii"><a href="index.html">RU</a> · <strong aria-current="page">RO</strong> · <a href="index-en.html">EN</a></span>
+        <button type="button" class="btn-link" id="print-btn">Tipărire / PDF</button>
+      </div>
+    </div>
+
+    <header>
+      <h1>Calendarul datelor memorabile și aniversare</h1>
+      <p class="subtitle">Aniversări literare, istorice, științifice și culturale pentru perioada 2027–2031</p>
+    </header>
+
+    <nav class="year-bar" aria-label="Selectarea anului" id="year-bar"></nav>
+
+    <section class="kpi-grid" aria-label="Rezumatul anului">
+      <div class="kpi-card">
+        <div class="kpi-value" id="kpi-total">0</div>
+        <div class="kpi-label">Total date în an</div>
+        <div class="kpi-sub" id="kpi-filtered">Afișate: 0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value" id="kpi-major">0</div>
+        <div class="kpi-label">Aniversări rotunde</div>
+        <div class="kpi-sub">Multipli de 50 și 100 de ani</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value kpi-date" id="kpi-next">—</div>
+        <div class="kpi-label" id="kpi-next-label">Următoarea dată</div>
+        <div class="kpi-sub" id="kpi-next-sub"></div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Filtre și căutare">
+      <div class="month-strip" id="month-strip" role="tablist" aria-label="Filtru după luni"></div>
+
+      <div class="filter-row">
+        <div class="cat-chips" id="cat-chips" aria-label="Filtru după domenii"></div>
+      </div>
+
+      <div class="filter-row">
+        <div class="cat-chips" id="region-chips" aria-label="Filtru după regiuni"></div>
+      </div>
+
+      <div class="search-toggles">
+        <div class="search-wrap">
+          <input type="search" id="search-input" class="search-input" placeholder="Căutare după nume, operă sau temă (de exemplu: Pușkin, Doga, satelit)..." aria-label="Căutare în calendar">
+        </div>
+        <button type="button" class="toggle-btn" id="toggle-major" aria-pressed="false">Doar aniversări rotunde (50, 100…)</button>
+        <button type="button" class="reset-btn" id="reset-btn">Resetează</button>
+      </div>
+    </section>
+
+    <div class="results-meta" id="results-meta"></div>
+
+    <main id="calendar-root"></main>
+
+    <footer>
+      <div>Centrul Rus din Bălți · <span>rc-usarb</span></div>
+      <div>© 2026 · Realizare și redactare: Vladimir Brajuc</div>
+    </footer>
+  </div>
+
+  <div class="nav-chevrons" aria-label="Navigare în pagină">
+    <button type="button" class="nav-chevron hidden" id="nav-top" title="Sus" aria-label="Mergi sus">
+      <svg width="24" height="14" viewBox="0 0 24 14" fill="currentColor" aria-hidden="true">
+        <polygon points="12,0 24,12 21.8,14 12,4.2 2.2,14 0,12"/>
+      </svg>
+    </button>
+    <button type="button" class="nav-chevron" id="nav-bottom" title="Jos" aria-label="Mergi jos">
+      <svg width="24" height="14" viewBox="0 0 24 14" fill="currentColor" aria-hidden="true">
+        <polygon points="12,14 0,2 2.2,0 12,9.8 21.8,0 24,2"/>
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    const MONTHS = [
+      { id: 0, short: "Tot anul", full: "Tot anul" },
+      { id: 1, short: "Ian", full: "Ianuarie" },
+      { id: 2, short: "Feb", full: "Februarie" },
+      { id: 3, short: "Mar", full: "Martie" },
+      { id: 4, short: "Apr", full: "Aprilie" },
+      { id: 5, short: "Mai", full: "Mai" },
+      { id: 6, short: "Iun", full: "Iunie" },
+      { id: 7, short: "Iul", full: "Iulie" },
+      { id: 8, short: "Aug", full: "August" },
+      { id: 9, short: "Sep", full: "Septembrie" },
+      { id: 10, short: "Oct", full: "Octombrie" },
+      { id: 11, short: "Noi", full: "Noiembrie" },
+      { id: 12, short: "Dec", full: "Decembrie" }
+    ];
+
+    const CATEGORIES = [
+      { id: "all", label: "Toate domeniile" },
+      { id: "literature", label: "Literatură și cărți" },
+      { id: "cinema_theatre", label: "Cinema și teatru" },
+      { id: "music_art", label: "Muzică și arte" },
+      { id: "science_history", label: "Știință și istorie" }
+    ];
+    const CAT_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c.label]));
+
+    const REGIONS = [
+      { id: "all", label: "Toate regiunile" },
+      { id: "world", label: "Lume" },
+      { id: "russia", label: "Rusia" },
+      { id: "moldova_romania", label: "Moldova și România" }
+    ];
+    const REG_MAP = Object.fromEntries(REGIONS.map(r => [r.id, r.label]));
+
+    const CALENDAR_DATA = {
+      2027: {
+        thematic: [],
+        events: [{"month": 1, "day": 1, "dateLabel": "1 ianuarie", "title": "150 de ani de la nașterea mitropolitului Basarabiei, cărturarului, redactorului și editorului Gurie Grosu (1877–1943)", "category": "science_history", "region": "moldova_romania", "isMajor": true, "id": "2027-001"}, {"month": 1, "day": 2, "dateLabel": "2 ianuarie", "title": "90 de ani de la nașterea istoricului și criticului literar, scriitoarei M. O. Ciudakova (1937–2021)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-002"}, {"month": 1, "day": 2, "dateLabel": "2 ianuarie", "title": "190 de ani de la nașterea compozitorului, pianistului, dirijorului și personalității publice M. A. Balakirev (1837–1910); 6 ianuarie – 155 de ani de la nașterea compozitorului și pianistului A. N. Skriabin (1872–1915)", "category": "music_art", "region": "russia", "isMajor": false, "id": "2027-003"}, {"month": 1, "day": 3, "dateLabel": "3 ianuarie", "title": "135 de ani de la nașterea scriitorului, poetului și filologului englez John Ronald Reuel Tolkien (1892–1973)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-004"}, {"month": 1, "day": 5, "dateLabel": "5 ianuarie", "title": "95 de ani de la nașterea scriitorului, filosofului și semioticianului italian Umberto Eco (1932–2016)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-005"}, {"month": 1, "day": 6, "dateLabel": "6 ianuarie", "title": "130 de ani de la nașterea scriitorului român Ionel Teodoreanu (1897–1954)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-006"}, {"month": 1, "day": 6, "dateLabel": "6 ianuarie", "title": "225 de ani de la nașterea poetului, prozatorului, traducătorului și cărturarului român Ion Heliade-Rădulescu (1802–1872)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-007"}, {"month": 1, "day": 7, "dateLabel": "7 ianuarie", "title": "170 de ani de la nașterea filologului, lingvistului, paleografului și slavistului A. I. Sobolevski (1857–1929)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-008"}, {"month": 1, "day": 10, "dateLabel": "10 ianuarie", "title": "100 de ani de la premiera mondială a filmului științifico-fantastic „Metropolis” de Fritz Lang (1927, Berlin)", "category": "cinema_theatre", "region": "world", "isMajor": true, "id": "2027-009"}, {"month": 1, "day": 12, "dateLabel": "12 ianuarie", "title": "120 de ani de la nașterea savantului și constructorului în domeniul rachetelor și cosmonauticii S. P. Koroliov (1907–1966)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-010"}, {"month": 1, "day": 13, "dateLabel": "13 ianuarie", "title": "100 de ani de la nașterea poetului și traducătorului moldovean Petru Zadnipru (1927–1976)", "category": "literature", "region": "moldova_romania", "isMajor": true, "id": "2027-011"}, {"month": 1, "day": 14, "dateLabel": "14 ianuarie", "title": "200 de ani de la nașterea geografului, botanistului și omului public P. P. Semionov-Tian-Șanski (1827–1914)", "category": "science_history", "region": "russia", "isMajor": true, "id": "2027-012"}, {"month": 1, "day": 15, "dateLabel": "15 ianuarie", "title": "405 ani de la botezul dramaturgului și reformatorului teatrului francez Jean-Baptiste Molière (1622–1673)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-013"}, {"month": 1, "day": 16, "dateLabel": "16 ianuarie", "title": "160 de ani de la nașterea prozatorului, istoricului literar și medicului V. V. Veresaev (1867–1945)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-014"}, {"month": 1, "day": 16, "dateLabel": "16 ianuarie", "title": "145 de ani de la nașterea pictorului și scenografului A. V. Lentulov (1882–1943); 25 ianuarie – 195 de ani de la nașterea pictorului peisagist I. I. Șișkin (1832–1898); 31 ianuarie – 75 de ani de la nașterea graficienei Nadia Rușeva (1952–1969)", "category": "music_art", "region": "russia", "isMajor": false, "id": "2027-015"}, {"month": 1, "day": 18, "dateLabel": "18 ianuarie", "title": "145 de ani de la nașterea scriitorului, poetului și dramaturgului englez Alan Alexander Milne (1882–1956)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-016"}, {"month": 1, "day": 22, "dateLabel": "22 ianuarie", "title": "105 ani de la nașterea poetului și traducătorului Iu. D. Levitanski (1922–1996)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-017"}, {"month": 1, "day": 22, "dateLabel": "22 ianuarie", "title": "145 de ani de la nașterea filosofului, teologului și savantului enciclopedist P. A. Florenski (1882–1937)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-018"}, {"month": 1, "day": 23, "dateLabel": "23 ianuarie", "title": "195 de ani de la nașterea pictorului francez Édouard Manet (1832–1883)", "category": "music_art", "region": "world", "isMajor": false, "id": "2027-019"}, {"month": 1, "day": 25, "dateLabel": "25 ianuarie", "title": "145 de ani de la nașterea scriitoarei și criticului literar englez Virginia Woolf (1882–1941)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-020"}, {"month": 1, "day": 25, "dateLabel": "25 ianuarie", "title": "Ziua studențimii ruse (Ziua Sfintei Tatiana)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-021"}, {"month": 1, "day": 27, "dateLabel": "27 ianuarie", "title": "100 de ani de la nașterea regizorului de film sovietic și moldovean Mihail Kalik (1927–2017)", "category": "cinema_theatre", "region": "moldova_romania", "isMajor": true, "id": "2027-022"}, {"month": 1, "day": 27, "dateLabel": "27 ianuarie", "title": "195 de ani de la nașterea scriitorului și matematicianului englez Lewis Carroll (Charles Lutwidge Dodgson, 1832–1898)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-023"}, {"month": 1, "day": 27, "dateLabel": "27 ianuarie", "title": "Ziua gloriei militare a Rusiei. Ziua eliberării depline a Leningradului de sub blocada fascistă (1944)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-024"}, {"month": 1, "day": 28, "dateLabel": "28 ianuarie", "title": "130 de ani de la nașterea scriitorului V. P. Kataev (1897–1986)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-025"}, {"month": 1, "day": 30, "dateLabel": "30 ianuarie", "title": "175 de ani de la nașterea dramaturgului, prozatorului și publicistului român Ion Luca Caragiale (1852–1912)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-026"}, {"month": 1, "day": 31, "dateLabel": "31 ianuarie", "title": "230 de ani de la nașterea compozitorului austriac Franz Schubert (1797–1828)", "category": "music_art", "region": "world", "isMajor": false, "id": "2027-027"}, {"month": 2, "day": 1, "dateLabel": "1 februarie", "title": "170 de ani de la nașterea neurologului, psihiatrului și fiziologului V. M. Behterev (1857–1927)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-028"}, {"month": 2, "day": 2, "dateLabel": "2 februarie", "title": "145 de ani de la nașterea scriitorului și poetului irlandez James Joyce (1882–1941)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-029"}, {"month": 2, "day": 2, "dateLabel": "2 februarie", "title": "Ziua gloriei militare a Rusiei. Ziua înfrângerii trupelor germano-fasciste de către armata sovietică în Bătălia de la Stalingrad (1943)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-030"}, {"month": 2, "day": 4, "dateLabel": "4 februarie", "title": "310 ani de la tipărirea la Sankt Petersburg a cărții „Oglinda cinstită a tinereții” (1717)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-031"}, {"month": 2, "day": 7, "dateLabel": "7 februarie", "title": "215 ani de la nașterea scriitorului englez Charles Dickens (1812–1870)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-032"}, {"month": 2, "day": 10, "dateLabel": "10 februarie", "title": "125 de ani de la nașterea prozatorului, dramaturgului și eseistului român Anton Holban (1902–1937)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-033"}, {"month": 2, "day": 10, "dateLabel": "10 februarie", "title": "Ziua comemorării lui A. S. Pușkin (1799–1837); 190 de ani de la duelul de la Ciornaia Recika (1837); 190 de ani de la apariția poemului „Moartea poetului” de M. Iu. Lermontov (1837)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-034"}, {"month": 2, "day": 16, "dateLabel": "16 februarie", "title": "100 de ani de la nașterea compozitorului și pedagogului moldovean Simion Lungul (1927–2002)", "category": "music_art", "region": "moldova_romania", "isMajor": true, "id": "2027-035"}, {"month": 2, "day": 17, "dateLabel": "17 februarie", "title": "120 de ani de la nașterea poetului și dramaturgului D. B. Kedrin (1907–1945)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-036"}, {"month": 2, "day": 20, "dateLabel": "20 februarie", "title": "100 de ani de la nașterea actorului și regizorului american Sidney Poitier (1927–2022)", "category": "cinema_theatre", "region": "world", "isMajor": true, "id": "2027-037"}, {"month": 2, "day": 21, "dateLabel": "21 februarie", "title": "350 de ani de la trecerea în neființă a filosofului neerlandez Baruch Spinoza (1632–1677)", "category": "science_history", "region": "world", "isMajor": true, "id": "2027-038"}, {"month": 2, "day": 26, "dateLabel": "26 februarie", "title": "225 de ani de la nașterea scriitorului, poetului și dramaturgului francez Victor Hugo (1802–1885)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-039"}, {"month": 2, "day": 27, "dateLabel": "27 februarie", "title": "125 de ani de la nașterea scriitorului american, laureat al Premiului Nobel, John Steinbeck (1902–1968)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-040"}, {"month": 2, "day": 28, "dateLabel": "28 februarie", "title": "105 ani de la nașterea istoricului literar, culturologului și semioticianului Iu. M. Lotman (1922–1993)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-041"}, {"month": 2, "day": null, "dateLabel": "Februarie", "title": "150 de ani de la premiera baletului „Lacul lebedelor” de P. I. Ceaikovski (1877); 175 de ani de la deschiderea Muzeului Ermitaj din Sankt Petersburg (1852)", "category": "music_art", "region": "russia", "isMajor": true, "id": "2027-042"}, {"month": 3, "day": 1, "dateLabel": "1 martie", "title": "135 de ani de la nașterea scriitorului japonez, clasic al nuvelei, Ryūnosuke Akutagawa (1892–1927)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-043"}, {"month": 3, "day": 1, "dateLabel": "1 martie", "title": "160 de ani de la apariția revistei „Convorbiri literare”, fondată de societatea „Junimea” la Iași (1867)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-044"}, {"month": 3, "day": 1, "dateLabel": "1 martie", "title": "190 de ani de la nașterea clasicului literaturii române și moldovenești Ion Creangă (1837–1889)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-045"}, {"month": 3, "day": 1, "dateLabel": "1 martie", "title": "90 de ani de la nașterea compozitorului și academicianului Eugen Doga (1937–2025)", "category": "music_art", "region": "moldova_romania", "isMajor": false, "id": "2027-046"}, {"month": 3, "day": 5, "dateLabel": "5 martie", "title": "200 de ani de la trecerea în neființă a fizicianului italian Alessandro Volta (1745–1827)", "category": "science_history", "region": "world", "isMajor": true, "id": "2027-047"}, {"month": 3, "day": 6, "dateLabel": "6 martie", "title": "100 de ani de la nașterea scriitorului columbian, laureat al Premiului Nobel, Gabriel García Márquez (1927–2014)", "category": "literature", "region": "world", "isMajor": true, "id": "2027-048"}, {"month": 3, "day": 9, "dateLabel": "9 martie", "title": "100 de ani de la nașterea dirijoarei de cor și pedagoagei Veronica Garștea, prima femeie dirijor din Republica Moldova (1927–2012)", "category": "music_art", "region": "moldova_romania", "isMajor": true, "id": "2027-049"}, {"month": 3, "day": 12, "dateLabel": "12 martie", "title": "90 de ani de la nașterea cântărețului de operă (tenor), Artist al Poporului al URSS, Z. L. Sotkilava (1937–2017)", "category": "music_art", "region": "russia", "isMajor": false, "id": "2027-050"}, {"month": 3, "day": 13, "dateLabel": "13 martie", "title": "120 de ani de la nașterea istoricului religiilor, filosofului și scriitorului român Mircea Eliade (1907–1986)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-051"}, {"month": 3, "day": 13, "dateLabel": "13 martie", "title": "90 de ani de la nașterea scriitorului V. S. Makanin (1937–2017)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-052"}, {"month": 3, "day": 16, "dateLabel": "16 martie", "title": "70 de ani de la trecerea în neființă a sculptorului român Constantin Brâncuși, pionier al sculpturii moderne (1876–1957)", "category": "music_art", "region": "moldova_romania", "isMajor": false, "id": "2027-053"}, {"month": 3, "day": 20, "dateLabel": "20 martie", "title": "175 de ani de la publicarea romanului „Coliba unchiului Tom” de Harriet Beecher Stowe (1852)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-054"}, {"month": 3, "day": 24, "dateLabel": "24 martie", "title": "120 de ani de la nașterea scriitoarei și memorialistei L. K. Ciukovskaia (1907–1996)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-055"}, {"month": 3, "day": 25, "dateLabel": "25 martie", "title": "85 de ani de la nașterea poetei, prozatoarei și eseistei române Ana Blandiana (n. 1942)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-056"}, {"month": 3, "day": 26, "dateLabel": "26 martie", "title": "200 de ani de la trecerea în neființă a compozitorului german Ludwig van Beethoven (1770–1827)", "category": "music_art", "region": "world", "isMajor": true, "id": "2027-057"}, {"month": 3, "day": 27, "dateLabel": "27 martie", "title": "100 de ani de la nașterea violoncelistului, dirijorului și personalității publice M. L. Rostropovici (1927–2007)", "category": "music_art", "region": "russia", "isMajor": true, "id": "2027-058"}, {"month": 3, "day": 31, "dateLabel": "31 martie", "title": "145 de ani de la nașterea poetului, scriitorului, criticului și traducătorului K. I. Ciukovski (1882–1969); 110 ani de la apariția poveștii „Crocodilul” (1917); 105 ani de la apariția poveștilor „Moidodîr” și „Gândăcelul-uriaș” (1922)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-059"}, {"month": 3, "day": 31, "dateLabel": "31 martie", "title": "205 ani de la nașterea scriitorului, traducătorului și criticului de artă D. V. Grigorovici (1822–1900)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-060"}, {"month": 3, "day": 31, "dateLabel": "31 martie", "title": "300 de ani de la trecerea în neființă a fizicianului și matematicianului englez Isaac Newton (1642–1727; 20 martie pe stil vechi)", "category": "science_history", "region": "world", "isMajor": true, "id": "2027-061"}, {"month": 3, "day": null, "dateLabel": "Martie", "title": "Cărți aniversare: 185 de ani de la apariția primului volum al poemului „Suflete moarte” de N. V. Gogol (1842); 180 de ani de la apariția ciclului „Însemnările unui vânător” de I. S. Turgheniev (1847) și a romanului „O poveste obișnuită” de I. A. Goncearov (1847)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-062"}, {"month": 4, "day": 4, "dateLabel": "4 aprilie", "title": "95 de ani de la nașterea regizorului de film și scenaristului Andrei Tarkovski (1932–1986)", "category": "cinema_theatre", "region": "russia", "isMajor": false, "id": "2027-063"}, {"month": 4, "day": 4, "dateLabel": "4 aprilie", "title": "165 de ani de la nașterea pictorului și graficianului L. O. Pasternak (1862–1945)", "category": "music_art", "region": "russia", "isMajor": false, "id": "2027-064"}, {"month": 4, "day": 6, "dateLabel": "6 aprilie", "title": "70 de ani de la nașterea compozitorului, pianistului și pedagogului moldovean Ghenadie Ciobanu (n. 1957)", "category": "music_art", "region": "moldova_romania", "isMajor": false, "id": "2027-065"}, {"month": 4, "day": 10, "dateLabel": "10 aprilie", "title": "90 de ani de la nașterea poetei B. A. Ahmadulina (1937–2010)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-066"}, {"month": 4, "day": 18, "dateLabel": "18 aprilie", "title": "Ziua gloriei militare a Rusiei. 785 de ani de la victoria cneazului Alexandru Nevski pe Lacul Ciud (Bătălia de pe gheață, 1242)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-067"}, {"month": 4, "day": 19, "dateLabel": "19 aprilie", "title": "125 de ani de la nașterea scriitorului V. A. Kaverin (1902–1989)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-068"}, {"month": 4, "day": 20, "dateLabel": "20 aprilie", "title": "100 de ani de la nașterea actorului P. B. Luspekaev (1927–1970)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-069"}, {"month": 4, "day": 22, "dateLabel": "22 aprilie", "title": "90 de ani de la nașterea actorului american Jack Nicholson (n. 1937)", "category": "cinema_theatre", "region": "world", "isMajor": false, "id": "2027-070"}, {"month": 4, "day": 23, "dateLabel": "23 aprilie", "title": "125 de ani de la nașterea scriitorului islandez, laureat al Premiului Nobel, Halldór Laxness (1902–1998)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-071"}, {"month": 4, "day": 25, "dateLabel": "25 aprilie", "title": "120 de ani de la nașterea compozitorului V. P. Soloviov-Sedoi (1907–1979)", "category": "music_art", "region": "russia", "isMajor": false, "id": "2027-072"}, {"month": 4, "day": 27, "dateLabel": "27 aprilie", "title": "100 de ani de la nașterea actorului E. A. Morgunov (1927–1999)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-073"}, {"month": 4, "day": 28, "dateLabel": "28 aprilie", "title": "125 de ani de la nașterea scriitoarei de literatură pentru copii V. A. Oseeva (1902–1969)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-074"}, {"month": 4, "day": 30, "dateLabel": "30 aprilie", "title": "250 de ani de la nașterea matematicianului și astronomului german Carl Friedrich Gauss (1777–1855)", "category": "science_history", "region": "world", "isMajor": true, "id": "2027-075"}, {"month": 5, "day": 1, "dateLabel": "1 mai", "title": "125 de ani de la nașterea istoricului literar G. A. Gukovski (1902–1950)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-076"}, {"month": 5, "day": 1, "dateLabel": "1 mai", "title": "90 de ani de la nașterea poetului, publicistului și savantului moldovean Ion Vatamanu (1937–1993)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-077"}, {"month": 5, "day": 2, "dateLabel": "2 mai", "title": "100 de ani de la nașterea regizorului de film și scenaristului A. A. Korenev (1927–1995)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-078"}, {"month": 5, "day": 5, "dateLabel": "5 mai", "title": "100 de ani de la publicarea romanului „Spre far” de Virginia Woolf (1927)", "category": "literature", "region": "world", "isMajor": true, "id": "2027-079"}, {"month": 5, "day": 8, "dateLabel": "8 mai", "title": "90 de ani de la nașterea scriitorului american Thomas Pynchon (n. 1937)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-080"}, {"month": 5, "day": 9, "dateLabel": "9 mai", "title": "150 de ani de la nașterea chirurgului, savantului și arhiepiscopului Sfântul Luca al Crimeii (V. F. Voino-Iasenețki, 1877–1961)", "category": "science_history", "region": "russia", "isMajor": true, "id": "2027-081"}, {"month": 5, "day": 14, "dateLabel": "14 mai", "title": "300 de ani de la botezul pictorului englez Thomas Gainsborough (1727–1788)", "category": "music_art", "region": "world", "isMajor": true, "id": "2027-082"}, {"month": 5, "day": 16, "dateLabel": "16 mai", "title": "70 de ani de la fondarea Teatrului Național „Vasile Alecsandri” din Bălți (1957)", "category": "cinema_theatre", "region": "moldova_romania", "isMajor": false, "id": "2027-083"}, {"month": 5, "day": 16, "dateLabel": "16 mai", "title": "140 de ani de la nașterea poetului Epocii de Argint Igor Severianin (1887–1941)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-084"}, {"month": 5, "day": 20, "dateLabel": "20 mai", "title": "145 de ani de la nașterea scriitoarei norvegiene, laureată a Premiului Nobel, Sigrid Undset (1882–1949)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-085"}, {"month": 5, "day": 20, "dateLabel": "20 mai", "title": "100 de ani de la primul zbor transatlantic solo fără escală al lui Charles Lindbergh (20–21 mai 1927)", "category": "science_history", "region": "world", "isMajor": true, "id": "2027-086"}, {"month": 5, "day": 22, "dateLabel": "22 mai", "title": "120 de ani de la nașterea actorului și regizorului britanic Laurence Olivier (1907–1989)", "category": "cinema_theatre", "region": "world", "isMajor": false, "id": "2027-087"}, {"month": 5, "day": 28, "dateLabel": "28 mai", "title": "150 de ani de la nașterea poetului, pictorului și criticului M. A. Voloșin (1877–1932)", "category": "music_art", "region": "russia", "isMajor": true, "id": "2027-088"}, {"month": 5, "day": 29, "dateLabel": "29 mai", "title": "100 de ani de la nașterea actorului I. B. Dmitriev (1927–2008)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-089"}, {"month": 5, "day": 30, "dateLabel": "30 mai", "title": "115 ani de la nașterea poetului textier L. I. Oșanin (1912–1996)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-090"}, {"month": 5, "day": 30, "dateLabel": "30 mai", "title": "100 de ani de la premiera operei-oratoriu „Oedipus Rex” de I. F. Stravinski (1927)", "category": "music_art", "region": "russia", "isMajor": true, "id": "2027-091"}, {"month": 5, "day": 31, "dateLabel": "31 mai", "title": "135 de ani de la nașterea scriitorului K. G. Paustovski (1892–1968); 90 de ani de la apariția volumului de povestiri „Constelația Câinilor de Vânătoare” (1937)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-092"}, {"month": 5, "day": 31, "dateLabel": "31 mai", "title": "165 de ani de la nașterea pictorului M. V. Nesterov (1862–1942)", "category": "music_art", "region": "russia", "isMajor": false, "id": "2027-093"}, {"month": 6, "day": 2, "dateLabel": "2 iunie", "title": "90 de ani de la nașterea poetei Iunna Moriț (n. 1937)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-094"}, {"month": 6, "day": 8, "dateLabel": "8 iunie", "title": "190 de ani de la nașterea pictorului peredvijnic și portretistului I. N. Kramskoi (1837–1887)", "category": "music_art", "region": "russia", "isMajor": false, "id": "2027-095"}, {"month": 6, "day": 12, "dateLabel": "12 iunie", "title": "200 de ani de la nașterea scriitoarei elvețiene Johanna Spyri (1827–1901)", "category": "literature", "region": "world", "isMajor": true, "id": "2027-096"}, {"month": 6, "day": 14, "dateLabel": "14 iunie", "title": "95 de ani de la nașterea scriitorului moldovean de literatură pentru copii Spiridon Vangheli (1932–2024)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-097"}, {"month": 6, "day": 14, "dateLabel": "14 iunie", "title": "100 de ani de la premiera baletului „Macul roșu” de R. M. Glier la Teatrul Bolșoi (1927)", "category": "music_art", "region": "russia", "isMajor": true, "id": "2027-098"}, {"month": 6, "day": 18, "dateLabel": "18 iunie", "title": "215 ani de la nașterea scriitorului și criticului I. A. Goncearov (1812–1891)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-099"}, {"month": 6, "day": 21, "dateLabel": "21 iunie", "title": "230 de ani de la nașterea poetului și dramaturgului V. K. Kiuhelbeker (1797–1846)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-100"}, {"month": 6, "day": 22, "dateLabel": "22 iunie", "title": "120 de ani de la nașterea scriitorului pentru copii A. S. Nekrasov (1907–1987); 26 iunie – 120 de ani de la nașterea poetului și traducătorului A. A. Tarkovski (1907–1989)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-101"}, {"month": 6, "day": 23, "dateLabel": "23 iunie", "title": "115 ani de la nașterea matematicianului și logicianului britanic Alan Turing (1912–1954)", "category": "science_history", "region": "world", "isMajor": false, "id": "2027-102"}, {"month": 6, "day": 25, "dateLabel": "25 iunie", "title": "175 de ani de la nașterea arhitectului spaniol (catalan) Antoni Gaudí (1852–1926)", "category": "music_art", "region": "world", "isMajor": false, "id": "2027-103"}, {"month": 6, "day": 26, "dateLabel": "26 iunie", "title": "135 de ani de la nașterea scriitoarei americane, laureată a Premiului Nobel, Pearl S. Buck (1892–1973)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-104"}, {"month": 6, "day": 28, "dateLabel": "28 iunie", "title": "450 de ani de la nașterea pictorului flamand Peter Paul Rubens (1577–1640)", "category": "music_art", "region": "world", "isMajor": true, "id": "2027-105"}, {"month": 6, "day": null, "dateLabel": "Iunie", "title": "100 de ani de la publicarea romanului „Lupul de stepă” de Hermann Hesse (1927)", "category": "literature", "region": "world", "isMajor": true, "id": "2027-106"}, {"month": 7, "day": 2, "dateLabel": "2 iulie", "title": "150 de ani de la nașterea scriitorului germano-elvețian, laureat al Premiului Nobel, Hermann Hesse (1877–1962)", "category": "literature", "region": "world", "isMajor": true, "id": "2027-107"}, {"month": 7, "day": 3, "dateLabel": "3 iulie", "title": "90 de ani de la nașterea dramaturgului și scenaristului britanic Tom Stoppard (1937–2025)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-108"}, {"month": 7, "day": 4, "dateLabel": "4 iulie", "title": "100 de ani de la nașterea actriței italiene Gina Lollobrigida (1927–2023)", "category": "cinema_theatre", "region": "world", "isMajor": true, "id": "2027-109"}, {"month": 7, "day": 5, "dateLabel": "5 iulie", "title": "225 de ani de la nașterea comandantului naval rus, amiralul P. S. Nahimov (1802–1855)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-110"}, {"month": 7, "day": 6, "dateLabel": "6 iulie", "title": "150 de ani de la nașterea scriitorului A. M. Remizov (1877–1957)", "category": "literature", "region": "russia", "isMajor": true, "id": "2027-111"}, {"month": 7, "day": 6, "dateLabel": "6 iulie", "title": "120 de ani de la nașterea pictoriței mexicane Frida Kahlo (1907–1954)", "category": "music_art", "region": "world", "isMajor": false, "id": "2027-112"}, {"month": 7, "day": 7, "dateLabel": "7 iulie", "title": "140 de ani de la nașterea pictorului Marc Chagall (1887–1985); 7 iulie – 135 de ani de la nașterea pictorului P. D. Korin (1892–1967); 29 iulie – 210 ani de la nașterea pictorului marinist I. K. Aivazovski (1817–1900)", "category": "music_art", "region": "russia", "isMajor": false, "id": "2027-113"}, {"month": 7, "day": 14, "dateLabel": "14 iulie", "title": "165 de ani de la nașterea pictorului austriac Gustav Klimt (1862–1918)", "category": "music_art", "region": "world", "isMajor": false, "id": "2027-114"}, {"month": 7, "day": 21, "dateLabel": "21 iulie", "title": "120 de ani de la trecerea în neființă a pictorului român Nicolae Grigorescu, unul dintre fondatorii picturii românești moderne (1838–1907)", "category": "music_art", "region": "moldova_romania", "isMajor": false, "id": "2027-115"}, {"month": 7, "day": 24, "dateLabel": "24 iulie", "title": "225 de ani de la nașterea scriitorului și dramaturgului francez Alexandre Dumas (1802–1870)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-116"}, {"month": 7, "day": 28, "dateLabel": "28 iulie", "title": "205 ani de la nașterea poetului și criticului literar A. A. Grigoriev (1822–1864)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-117"}, {"month": 7, "day": 30, "dateLabel": "30 iulie", "title": "100 de ani de la nașterea filologului, lingvistului și academicianului moldovean Silviu Berejan (1927–2007)", "category": "science_history", "region": "moldova_romania", "isMajor": true, "id": "2027-118"}, {"month": 8, "day": 1, "dateLabel": "1 august", "title": "100 de ani de la constituirea regiunii Leningrad (1927)", "category": "science_history", "region": "russia", "isMajor": true, "id": "2027-119"}, {"month": 8, "day": 1, "dateLabel": "1 august", "title": "100 de ani de la nașterea chirurgului, savantului și organizatorului ocrotirii sănătății din Moldova Nicolae Testemițanu (1927–1986)", "category": "science_history", "region": "moldova_romania", "isMajor": true, "id": "2027-120"}, {"month": 8, "day": 4, "dateLabel": "4 august", "title": "270 de ani de la nașterea pictorului portretist V. L. Borovikovski (1757–1825)", "category": "music_art", "region": "russia", "isMajor": false, "id": "2027-121"}, {"month": 8, "day": 5, "dateLabel": "5 august", "title": "105 ani de la nașterea prozatorului și romancierului român Marin Preda (1922–1980)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-122"}, {"month": 8, "day": 8, "dateLabel": "8 august", "title": "100 de ani de la nașterea scriitorului Iu. P. Kazakov (1927–1982); 22 august – 100 de ani de la nașterea actriței I. K. Skobțeva (1927–2020)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-123"}, {"month": 8, "day": 10, "dateLabel": "10 august", "title": "115 ani de la nașterea scriitorului brazilian Jorge Amado (1912–2001)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-124"}, {"month": 8, "day": 10, "dateLabel": "10 august", "title": "100 de ani de la nașterea cântăreței de operă (soprană lirică) din Moldova Valentina Savițchi (1927–2020)", "category": "music_art", "region": "moldova_romania", "isMajor": true, "id": "2027-125"}, {"month": 8, "day": 14, "dateLabel": "14 august", "title": "570 de ani de la tipărirea Psaltirii de la Mainz (1457) — prima carte europeană tipărită cu menționarea datei și a numelor tipografilor", "category": "science_history", "region": "world", "isMajor": false, "id": "2027-126"}, {"month": 8, "day": 20, "dateLabel": "20 august", "title": "90 de ani de la nașterea regizorului de film, scenaristului și omului de teatru A. S. Koncealovski (n. 1937)", "category": "cinema_theatre", "region": "russia", "isMajor": false, "id": "2027-127"}, {"month": 8, "day": 20, "dateLabel": "20 august", "title": "200 de ani de la nașterea scriitorului belgian Charles De Coster (1827–1879)", "category": "literature", "region": "world", "isMajor": true, "id": "2027-128"}, {"month": 8, "day": 22, "dateLabel": "22 august", "title": "165 de ani de la nașterea compozitorului francez Claude Debussy (1862–1918)", "category": "music_art", "region": "world", "isMajor": false, "id": "2027-129"}, {"month": 8, "day": 29, "dateLabel": "29 august", "title": "395 de ani de la nașterea filosofului englez John Locke (1632–1704)", "category": "science_history", "region": "world", "isMajor": false, "id": "2027-130"}, {"month": 8, "day": 30, "dateLabel": "30 august", "title": "230 de ani de la nașterea scriitoarei engleze Mary Shelley (1797–1851)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-131"}, {"month": 8, "day": null, "dateLabel": "August", "title": "215 ani de la Bătălia de la Borodino (1812); 190 de ani de la apariția poemului „Borodino” de M. Iu. Lermontov (1837)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-132"}, {"month": 9, "day": 3, "dateLabel": "3 septembrie", "title": "100 de ani de la nașterea scriitorului și istoricului literar A. M. Adamovici (1927–1994)", "category": "literature", "region": "russia", "isMajor": true, "id": "2027-133"}, {"month": 9, "day": 3, "dateLabel": "3 septembrie", "title": "85 de ani de la nașterea criticului literar, eminescologului și academicianului moldovean Mihai Cimpoi (n. 1942)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-134"}, {"month": 9, "day": 5, "dateLabel": "5 septembrie", "title": "210 ani de la nașterea poetului, prozatorului și dramaturgului A. K. Tolstoi (1817–1875)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-135"}, {"month": 9, "day": 6, "dateLabel": "6 septembrie", "title": "210 ani de la nașterea istoricului, publicistului, criticului literar și omului de stat român Mihail Kogălniceanu (1817–1891)", "category": "science_history", "region": "moldova_romania", "isMajor": false, "id": "2027-136"}, {"month": 9, "day": 7, "dateLabel": "7 septembrie", "title": "120 de ani de la trecerea în neființă a scriitorului, filologului și istoricului român și basarabean Bogdan Petriceicu Hasdeu (1838–1907)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-137"}, {"month": 9, "day": 11, "dateLabel": "11 septembrie", "title": "215 ani de la întemeierea fortăreței Fort Ross în California (1812)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-138"}, {"month": 9, "day": 16, "dateLabel": "16 septembrie", "title": "100 de ani de la nașterea actorului american Peter Falk (1927–2011)", "category": "cinema_theatre", "region": "world", "isMajor": true, "id": "2027-139"}, {"month": 9, "day": 17, "dateLabel": "17 septembrie", "title": "170 de ani de la nașterea savantului și inventatorului, întemeietorul cosmonauticii moderne, K. E. Țiolkovski (1857–1935)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-140"}, {"month": 9, "day": 21, "dateLabel": "21 septembrie", "title": "90 de ani de la publicarea nuvelei fantastice „Hobbitul” de J. R. R. Tolkien (1937)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-141"}, {"month": 9, "day": 25, "dateLabel": "25 septembrie", "title": "95 de ani de la nașterea pianistului canadian Glenn Gould (1932–1982)", "category": "music_art", "region": "world", "isMajor": false, "id": "2027-142"}, {"month": 9, "day": 26, "dateLabel": "26 septembrie", "title": "95 de ani de la nașterea prozatorului, poetului și dramaturgului V. N. Voinovici (1932–2018); 29 septembrie – 210 ani de la nașterea dramaturgului A. V. Suhovo-Kobîlin (1817–1903)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-143"}, {"month": 9, "day": 29, "dateLabel": "29 septembrie", "title": "480 de ani de la nașterea scriitorului spaniol Miguel de Cervantes (1547–1616)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-144"}, {"month": 9, "day": null, "dateLabel": "Septembrie", "title": "1165 de ani de la începuturile statalității ruse (862); 880 de ani de la prima atestare documentară a Moscovei (1147); 165 de ani de la fondarea Conservatorului din Sankt Petersburg (20 septembrie 1862)", "category": "music_art", "region": "russia", "isMajor": false, "id": "2027-145"}, {"month": 10, "day": 1, "dateLabel": "1 octombrie", "title": "100 de ani de la fondarea Teatrului de Stat „Lenkom” din Moscova (1927)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-146"}, {"month": 10, "day": 1, "dateLabel": "1 octombrie", "title": "100 de ani de la nașterea actorului și regizorului O. N. Efremov (1927–2000)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-147"}, {"month": 10, "day": 3, "dateLabel": "3 octombrie", "title": "100 de ani de la nașterea regizorului de film și scenaristului I. V. Talankin (1927–2010)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-148"}, {"month": 10, "day": 4, "dateLabel": "4 octombrie", "title": "70 de ani de la lansarea primului satelit artificial al Pământului, „Sputnik-1” (1957)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-149"}, {"month": 10, "day": 5, "dateLabel": "5 octombrie", "title": "Ziua Internațională a Profesorului", "category": "science_history", "region": "world", "isMajor": false, "id": "2027-150"}, {"month": 10, "day": 6, "dateLabel": "6 octombrie", "title": "100 de ani de la premiera filmului „Cântărețul de jazz” (1927) — începutul erei cinematografului sonor", "category": "cinema_theatre", "region": "world", "isMajor": true, "id": "2027-151"}, {"month": 10, "day": 7, "dateLabel": "7 octombrie", "title": "100 de ani de la nașterea actriței R. S. Kurkina (n. 1927)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-152"}, {"month": 10, "day": 8, "dateLabel": "8 octombrie", "title": "135 de ani de la nașterea poetei, prozatoarei și dramaturgei M. I. Țvetaeva (1892–1941)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-153"}, {"month": 10, "day": 9, "dateLabel": "9 octombrie", "title": "135 de ani de la nașterea scriitorului iugoslav, laureat al Premiului Nobel, Ivo Andrić (1892–1975)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-154"}, {"month": 10, "day": 14, "dateLabel": "14 octombrie", "title": "100 de ani de la nașterea actorului britanic Roger Moore (1927–2017)", "category": "cinema_theatre", "region": "world", "isMajor": true, "id": "2027-155"}, {"month": 10, "day": 16, "dateLabel": "16 octombrie", "title": "100 de ani de la nașterea scriitorului german, laureat al Premiului Nobel, Günter Grass (1927–2015)", "category": "literature", "region": "world", "isMajor": true, "id": "2027-156"}, {"month": 10, "day": 18, "dateLabel": "18 octombrie", "title": "120 de ani de la nașterea dramaturgului, romancierului și eseistului român Mihail Sebastian (1907–1945)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-157"}, {"month": 10, "day": 18, "dateLabel": "18 octombrie", "title": "155 de ani de la nașterea poetului și prozatorului M. A. Kuzmin (1872–1936); 23 octombrie – 95 de ani de la nașterea scriitorului V. I. Belov (1932–2012)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-158"}, {"month": 10, "day": 18, "dateLabel": "18 octombrie", "title": "250 de ani de la nașterea dramaturgului și prozatorului german Heinrich von Kleist (1777–1811)", "category": "literature", "region": "world", "isMajor": true, "id": "2027-159"}, {"month": 10, "day": 18, "dateLabel": "18 octombrie", "title": "180 de ani de la nașterea inginerului electrotehnician, inventatorul lămpii cu incandescență, A. N. Lodîghin (1847–1923)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-160"}, {"month": 10, "day": 19, "dateLabel": "19 octombrie", "title": "150 de ani de la inaugurarea Bibliotecii Municipale „Bogdan Petriceicu Hasdeu” din Chișinău (1877)", "category": "literature", "region": "moldova_romania", "isMajor": true, "id": "2027-161"}, {"month": 10, "day": 19, "dateLabel": "19 octombrie", "title": "180 de ani de la publicarea romanului „Jane Eyre” de Charlotte Brontë (1847)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-162"}, {"month": 10, "day": 20, "dateLabel": "20 octombrie", "title": "100 de ani de la nașterea actorului I. O. Gorbaciov (1927–2003)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-163"}, {"month": 10, "day": 26, "dateLabel": "26 octombrie", "title": "185 de ani de la nașterea pictorului batalist V. V. Vereșceaghin (1842–1904)", "category": "music_art", "region": "russia", "isMajor": false, "id": "2027-164"}, {"month": 10, "day": null, "dateLabel": "Octombrie", "title": "Cărți aniversare: 165 de ani de la apariția romanului „Părinți și copii” de I. S. Turgheniev (1862); 160 de ani de la prima ediție în volum a romanului „Crimă și pedeapsă” de F. M. Dostoievski (1867); 150 de ani de la apariția romanului „Anna Karenina” de L. N. Tolstoi (1877); 100 de ani de la apariția romanului „Garda Albă” de M. A. Bulgakov (1927)", "category": "literature", "region": "russia", "isMajor": true, "id": "2027-165"}, {"month": 10, "day": null, "dateLabel": "Octombrie", "title": "415 ani de la alungarea intervenționiștilor polonezi din Moscova de către oastea populară condusă de K. Minin și D. Pojarski (1612)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-166"}, {"month": 11, "day": 3, "dateLabel": "3 noiembrie", "title": "140 de ani de la nașterea poetului, dramaturgului și traducătorului S. Ia. Marșak (1887–1964)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-167"}, {"month": 11, "day": 5, "dateLabel": "5 noiembrie", "title": "100 de ani de la prima audiție a Simfoniei nr. 2 de D. D. Șostakovici (1927)", "category": "music_art", "region": "russia", "isMajor": true, "id": "2027-168"}, {"month": 11, "day": 7, "dateLabel": "7 noiembrie", "title": "160 de ani de la nașterea fizicienei și chimistei polono-franceze Marie Skłodowska-Curie (1867–1934)", "category": "science_history", "region": "world", "isMajor": false, "id": "2027-169"}, {"month": 11, "day": 11, "dateLabel": "11 noiembrie", "title": "105 ani de la nașterea scriitorului satiric american Kurt Vonnegut (1922–2007)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-170"}, {"month": 11, "day": 14, "dateLabel": "14 noiembrie", "title": "120 de ani de la nașterea scriitoarei suedeze de literatură pentru copii Astrid Lindgren (1907–2002)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-171"}, {"month": 11, "day": 16, "dateLabel": "16 noiembrie", "title": "75 de ani de la nașterea poetului, eseistului și traducătorului moldovean Arcadie Suceveanu (n. 1952)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-172"}, {"month": 11, "day": 18, "dateLabel": "18 noiembrie", "title": "100 de ani de la nașterea regizorului de film, scenaristului și poetului E. A. Reazanov (1927–2015)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-173"}, {"month": 11, "day": 20, "dateLabel": "20 noiembrie", "title": "100 de ani de la nașterea actorului M. A. Ulianov (1927–2007)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-174"}, {"month": 11, "day": 22, "dateLabel": "22 noiembrie", "title": "Ziua dicționarelor și enciclopediilor; 195 de ani de la apariția volumului „Povești rusești” de V. I. Dal (1832); 155 de ani de la apariția „Abecedarului” de L. N. Tolstoi (1872)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-175"}, {"month": 11, "day": 28, "dateLabel": "28 noiembrie", "title": "120 de ani de la nașterea scriitorului italian Alberto Moravia (1907–1990)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-176"}, {"month": 11, "day": 29, "dateLabel": "29 noiembrie", "title": "225 de ani de la nașterea scriitorului și povestitorului german Wilhelm Hauff (1802–1827)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-177"}, {"month": 11, "day": 30, "dateLabel": "30 noiembrie", "title": "90 de ani de la nașterea regizorului și producătorului britanic Ridley Scott (n. 1937)", "category": "cinema_theatre", "region": "world", "isMajor": false, "id": "2027-178"}, {"month": 11, "day": null, "dateLabel": "Noiembrie", "title": "Cărți aniversare: 175 de ani de la apariția nuvelei „Copilăria” de L. N. Tolstoi (1852); 140 de ani de la apariția povestirii „Kaștanka” de A. P. Cehov (1887)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-179"}, {"month": 12, "day": 3, "dateLabel": "3 decembrie", "title": "120 de ani de la nașterea poetei și traducătoarei Z. N. Aleksandrova (1907–1983); 8 decembrie – 225 de ani de la nașterea poetului A. I. Odoevski (1802–1839)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-180"}, {"month": 12, "day": 3, "dateLabel": "3 decembrie", "title": "170 de ani de la nașterea scriitorului englez de origine poloneză Joseph Conrad (1857–1924)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-181"}, {"month": 12, "day": 6, "dateLabel": "6 decembrie", "title": "100 de ani de la nașterea regizorului de film și scenaristului V. N. Naumov (1927–2021)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-182"}, {"month": 12, "day": 13, "dateLabel": "13 decembrie", "title": "100 de ani de la nașterea actorului L. E. Markov (1927–1991)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-183"}, {"month": 12, "day": 13, "dateLabel": "13 decembrie", "title": "230 de ani de la nașterea poetului și publicistului german Heinrich Heine (1797–1856)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-184"}, {"month": 12, "day": 17, "dateLabel": "17 decembrie", "title": "80 de ani de la nașterea poetului moldovean Vasile Romanciuc (n. 1947)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-185"}, {"month": 12, "day": 27, "dateLabel": "27 decembrie", "title": "205 ani de la nașterea chimistului și microbiologului francez Louis Pasteur (1822–1895)", "category": "science_history", "region": "world", "isMajor": false, "id": "2027-186"}, {"month": 12, "day": 31, "dateLabel": "31 decembrie", "title": "90 de ani de la nașterea actorului britanico-american Anthony Hopkins (n. 1937)", "category": "cinema_theatre", "region": "world", "isMajor": false, "id": "2027-187"}, {"month": 12, "day": null, "dateLabel": "Decembrie", "title": "180 de ani de la publicarea romanului „La răscruce de vânturi” de Emily Brontë (1847)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-188"}, {"month": 12, "day": null, "dateLabel": "Decembrie", "title": "Cărți aniversare: 235 de ani de la apariția nuvelei „Sărmana Liza” de N. M. Karamzin (1792); 195 de ani de la apariția volumului „Serile în cătunul de lângă Dikanka” de N. V. Gogol (1832) și a „Poveștii țarului Saltan” de A. S. Pușkin (1832); 120 de ani de la apariția ciclului „Masca de zăpadă” de A. A. Blok (1907)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-189"}, {"month": 12, "day": null, "dateLabel": "Decembrie", "title": "990 de ani de la întemeierea primei biblioteci a Rusiei Kievene de către Iaroslav cel Înțelept pe lângă Catedrala Sfânta Sofia din Kiev (1037); 270 de ani de la fondarea Academiei Ruse de Arte (1757)", "category": "music_art", "region": "russia", "isMajor": false, "id": "2027-190"}]
+      },
+      2028: {
+        thematic: [],
+        events: []
+      },
+      2029: {
+        thematic: [],
+        events: []
+      },
+      2030: {
+        thematic: [],
+        events: []
+      },
+      2031: {
+        thematic: [],
+        events: []
+      }
+    };
+
+    const state = {
+      year: 2027,
+      month: 0,
+      category: "all",
+      region: "all",
+      onlyMajor: false,
+      query: ""
+    };
+
+    const yearBar = document.getElementById("year-bar");
+    const monthStrip = document.getElementById("month-strip");
+    const catChips = document.getElementById("cat-chips");
+    const searchInput = document.getElementById("search-input");
+    const toggleMajor = document.getElementById("toggle-major");
+    const resetBtn = document.getElementById("reset-btn");
+    const resultsMeta = document.getElementById("results-meta");
+    const calendarRoot = document.getElementById("calendar-root");
+
+    function formatEventTitle(raw) {
+      let prefix = "";
+      let body = raw;
+      const pm = body.match(/^(Cărți aniversare)\s*:\s*(.+)$/i);
+      if (pm) {
+        prefix = `<div class="event-prefix">${escapeHtml(pm[1])}</div>`;
+        body = pm[2];
+      }
+      const parts = body.split(/\s*;\s*/).map(p => p.trim()).filter(Boolean);
+      if (parts.length <= 1) {
+        return prefix + `<p class="event-line">${escapeHtml(body)}</p>`;
+      }
+      return prefix + parts.map(p => `<p class="event-line">${escapeHtml(p)}</p>`).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getFilteredEvents(events) {
+      const q = state.query.trim().toLowerCase();
+      return events.filter(ev => {
+        if (state.month !== 0 && ev.month !== state.month) return false;
+        if (state.category !== "all" && ev.category !== state.category) return false;
+        if (state.region !== "all" && ev.region !== state.region) return false;
+        if (state.onlyMajor && !ev.isMajor) return false;
+        if (q) {
+          const hay = (ev.title + " " + ev.dateLabel + " " + (CAT_MAP[ev.category] || "") + " " + (REG_MAP[ev.region] || "")).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function findNearestEvent(year, events) {
+      if (!events.length) return null;
+      const now = new Date();
+      const currentYear = now.getFullYear();
+      if (year > currentYear) {
+        return { ev: events[0], label: "Prima dată a anului" };
+      }
+      if (year < currentYear) {
+        return { ev: events[events.length - 1], label: "Ultima dată a anului" };
+      }
+      const todayCode = (now.getMonth() + 1) * 100 + now.getDate();
+      const upcoming = events.find(e => (e.month * 100 + (e.day || 28)) >= todayCode);
+      return { ev: upcoming || events[0], label: "Următoarea dată" };
+    }
+
+    function renderYears() {
+      const years = Object.keys(CALENDAR_DATA).map(Number).sort((a, b) => a - b);
+      yearBar.innerHTML = '<span class="year-label">Anul:</span>' + years.map(y => {
+        const cnt = CALENDAR_DATA[y].events.length;
+        const active = y === state.year ? "active" : "";
+        return `<button type="button" class="year-btn ${active}" data-year="${y}">${y}<span class="badge-count">${cnt > 0 ? cnt : "în curând"}</span></button>`;
+      }).join("");
+    }
+
+    function renderMonths(events) {
+      const counts = {};
+      events.forEach(ev => {
+        counts[ev.month] = (counts[ev.month] || 0) + 1;
+      });
+      monthStrip.innerHTML = MONTHS.map(m => {
+        const cnt = m.id === 0 ? events.length : (counts[m.id] || 0);
+        const active = m.id === state.month ? "active" : "";
+        return `<button type="button" class="month-btn ${active}" data-month="${m.id}" role="tab" aria-selected="${m.id === state.month}">${m.short}<span class="m-cnt">${cnt}</span></button>`;
+      }).join("");
+    }
+
+    function renderCategories() {
+      catChips.innerHTML = CATEGORIES.map(c => {
+        const active = c.id === state.category ? "active" : "";
+        return `<button type="button" class="chip-btn ${active}" data-cat="${c.id}">${c.label}</button>`;
+      }).join("");
+      const regChips = document.getElementById("region-chips");
+      if (regChips) {
+        regChips.innerHTML = REGIONS.map(r => {
+          const active = r.id === state.region ? "active" : "";
+          return `<button type="button" class="chip-btn ${active}" data-region="${r.id}">${r.label}</button>`;
+        }).join("");
+      }
+    }
+
+    function renderKpis(allEvents, filtered) {
+      const majorCount = allEvents.filter(e => e.isMajor).length;
+      document.getElementById("kpi-total").textContent = allEvents.length;
+      document.getElementById("kpi-filtered").textContent = allEvents.length
+        ? `Afișate conform filtrelor: ${filtered.length}`
+        : "Secțiune în curs de completare";
+      document.getElementById("kpi-major").textContent = majorCount;
+
+      const nearest = findNearestEvent(state.year, allEvents);
+      if (nearest) {
+        document.getElementById("kpi-next").textContent = nearest.ev.dateLabel;
+        document.getElementById("kpi-next-label").textContent = nearest.label;
+        const shortTitle = nearest.ev.title.length > 78
+          ? nearest.ev.title.slice(0, 75) + "…"
+          : nearest.ev.title;
+        document.getElementById("kpi-next-sub").textContent = shortTitle;
+      } else {
+        document.getElementById("kpi-next").textContent = "—";
+        document.getElementById("kpi-next-label").textContent = "Următoarea dată";
+        document.getElementById("kpi-next-sub").textContent = "Datele nu au fost încă adăugate";
+      }
+    }
+
+    function renderCalendar(allEvents, filtered) {
+      if (!allEvents.length) {
+        resultsMeta.innerHTML = "";
+        calendarRoot.innerHTML = `
+          <div class="empty-state">
+            <h2>Calendarul pentru anul ${state.year}</h2>
+            <p>Structura secțiunii pentru anul ${state.year} este pregătită. După definitivarea listei datelor memorabile și aniversare, evenimentele vor apărea automat aici, cu aceleași filtre după luni, domenii și amploarea aniversărilor.</p>
+            <button type="button" class="btn-link" id="back-to-2027">Înapoi la anul 2027</button>
+          </div>
+        `;
+        const backBtn = document.getElementById("back-to-2027");
+        if (backBtn) {
+          backBtn.addEventListener("click", () => {
+            state.year = 2027;
+            renderAll();
+          });
+        }
+        return;
+      }
+
+      resultsMeta.innerHTML = `
+        <div>Evenimente afișate: <strong>${filtered.length}</strong> din ${allEvents.length}</div>
+        <div>${state.month === 0 ? "Întregul an " + state.year : MONTHS[state.month].full + " " + state.year}</div>
+      `;
+
+      if (!filtered.length) {
+        calendarRoot.innerHTML = `
+          <div class="empty-state">
+            <h2>Nu au fost găsite date conform filtrelor selectate</h2>
+            <p>Încercați să eliminați o parte dintre filtre sau să modificați termenul de căutare.</p>
+            <button type="button" class="btn-link" id="empty-reset">Resetează filtrele</button>
+          </div>
+        `;
+        const er = document.getElementById("empty-reset");
+        if (er) er.addEventListener("click", resetFilters);
+        return;
+      }
+
+      // Group by month
+      const groups = new Map();
+      filtered.forEach(ev => {
+        if (!groups.has(ev.month)) groups.set(ev.month, []);
+        groups.get(ev.month).push(ev);
+      });
+
+      let htmlOut = "";
+      for (const [mId, list] of groups.entries()) {
+        const rowsHtml = list.map(ev => {
+          const badges = [];
+          if (ev.isMajor) badges.push('<span class="pill pill-major">Aniversare rotundă</span>');
+          const badgesHtml = badges.length ? `<div class="meta-badges">${badges.join("")}</div>` : "";
+          return `
+            <tr>
+              <td class="col-date">${escapeHtml(ev.dateLabel)}</td>
+              <td class="col-title">
+                ${formatEventTitle(ev.title)}
+                ${badgesHtml}
+              </td>
+              <td class="col-cat"><span class="cat-tag">${escapeHtml(CAT_MAP[ev.category] || ev.category)}</span>${ev.region ? `<span class="region-tag">${escapeHtml(REG_MAP[ev.region] || ev.region)}</span>` : ""}</td>
+            </tr>
+          `;
+        }).join("");
+
+        htmlOut += `
+          <section class="month-section" id="month-${mId}">
+            <h2 class="month-heading">${MONTHS[mId].full} ${state.year} <span>${list.length}</span></h2>
+            <table>
+              <thead>
+                <tr>
+                  <th class="col-date">Data</th>
+                  <th class="col-title">Dată aniversară / memorabilă</th>
+                  <th class="col-cat">Domeniu</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </section>
+        `;
+      }
+
+      calendarRoot.innerHTML = htmlOut;
+    }
+
+    function resetFilters() {
+      state.month = 0;
+      state.category = "all";
+      state.region = "all";
+      state.onlyMajor = false;
+      state.onlyShortPlan = false;
+      state.query = "";
+      searchInput.value = "";
+      toggleMajor.classList.remove("active");
+      toggleMajor.setAttribute("aria-pressed", "false");
+      renderAll();
+    }
+
+    function renderAll() {
+      const allEvents = CALENDAR_DATA[state.year].events;
+      const filtered = getFilteredEvents(allEvents);
+      renderYears();
+      renderMonths(allEvents);
+      renderCategories();
+      renderKpis(allEvents, filtered);
+      renderCalendar(allEvents, filtered);
+      updateChevrons();
+    }
+
+    // Event delegation
+    yearBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".year-btn");
+      if (!btn) return;
+      state.year = Number(btn.dataset.year);
+      state.month = 0;
+      renderAll();
+    });
+
+    monthStrip.addEventListener("click", (e) => {
+      const btn = e.target.closest(".month-btn");
+      if (!btn) return;
+      state.month = Number(btn.dataset.month);
+      renderAll();
+    });
+
+    catChips.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip-btn");
+      if (!btn) return;
+      state.category = btn.dataset.cat;
+      renderAll();
+    });
+
+    document.getElementById("region-chips").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip-btn");
+      if (!btn) return;
+      state.region = btn.dataset.region;
+      renderAll();
+    });
+
+    searchInput.addEventListener("input", () => {
+      state.query = searchInput.value;
+      renderAll();
+    });
+
+    toggleMajor.addEventListener("click", () => {
+      state.onlyMajor = !state.onlyMajor;
+      toggleMajor.classList.toggle("active", state.onlyMajor);
+      toggleMajor.setAttribute("aria-pressed", String(state.onlyMajor));
+      renderAll();
+    });
+
+    resetBtn.addEventListener("click", resetFilters);
+
+    document.getElementById("print-btn").addEventListener("click", () => {
+      window.print();
+    });
+
+    // Floating Navigation Chevrons
+    const navTop = document.getElementById("nav-top");
+    const navBottom = document.getElementById("nav-bottom");
+
+    function updateChevrons() {
+      const sy = window.scrollY || document.documentElement.scrollTop;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      navTop.classList.toggle("hidden", sy <= 180);
+      navBottom.classList.toggle("hidden", maxScroll <= 120 || sy >= maxScroll - 120);
+    }
+
+    navTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    navBottom.addEventListener("click", () => {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+    });
+
+    window.addEventListener("scroll", updateChevrons, { passive: true });
+    window.addEventListener("resize", updateChevrons, { passive: true });
+
+    renderAll();
+  </script>
+</body>
+</html>

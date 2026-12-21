@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendar of Memorable and Anniversary Dates · 2027–2031 · Russian Center in Bălți</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FAFAFA;
+      --band: #F0F0EF;
+      --ink: #191A1A;
+      --ink2: #2E3030;
+      --mute: #5E6362;
+      --hair: #E3E4E3;
+      --rule: #C5C7C6;
+      --accent: #7A1F33;
+      --accent-text: #7A1F33;
+      --link: #166935;
+      --link-hover: #0E4723;
+      --pad-x: clamp(24px, 8vw, 112px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      color: var(--ink2);
+    }
+
+    body {
+      margin: 0;
+      padding: 64px var(--pad-x) 88px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      background: var(--paper);
+      color: var(--ink2);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* Top bar */
+    .doc-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hair);
+      margin-bottom: 36px;
+      font-size: 13px;
+    }
+
+    .eyebrow {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      font-weight: 500;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .lang-switch {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      font-weight: 500;
+      color: var(--mute);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-switch strong {
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .lang-switch a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .lang-switch a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .top-link {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+      transition: color 0.16s ease;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .btn-link {
+      background: none;
+      border: 1px solid var(--rule);
+      padding: 6px 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--link);
+      cursor: pointer;
+      transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .btn-link:hover {
+      color: var(--link-hover);
+      border-color: var(--link-hover);
+      background: #FFFFFF;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(44px, 5.4vw, 72px);
+      line-height: 1.06;
+      color: var(--ink);
+      margin: 0 0 20px;
+      letter-spacing: -0.02em;
+      text-wrap: pretty;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--ink2);
+      max-width: 72ch;
+      margin: 0;
+    }
+
+    /* Year switcher */
+    .year-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 28px 0 28px;
+    }
+
+    .year-label {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--mute);
+      margin-right: 8px;
+    }
+
+    .year-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 7px 16px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--link);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .year-btn:hover {
+      color: var(--link-hover);
+      border-color: var(--rule);
+      background: #FFFFFF;
+    }
+
+    .year-btn.active {
+      color: #FFFFFF;
+      background: var(--link);
+      border-color: var(--link);
+    }
+
+    .year-btn.active:hover {
+      background: var(--link-hover);
+      border-color: var(--link-hover);
+    }
+
+    .year-btn .badge-count {
+      font-size: 11px;
+      opacity: 0.8;
+      margin-left: 5px;
+    }
+
+    /* KPI Row (matching .metrics-strip in common.css) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      padding: 26px 0;
+      border-top: 1.5px solid var(--rule);
+      border-bottom: 1px solid var(--hair);
+      margin-bottom: 36px;
+    }
+
+    .kpi-card {
+      padding: 0;
+    }
+
+    .kpi-value {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 44px;
+      font-weight: 400;
+      color: var(--accent-text);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .kpi-value.kpi-date {
+      font-size: 32px;
+      line-height: 1.15;
+    }
+
+    .kpi-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .kpi-sub {
+      font-size: 13.5px;
+      color: var(--mute);
+      line-height: 1.4;
+    }
+
+
+    /* Controls Panel */
+    .controls {
+      background: #FFFFFF;
+      border: 1px solid var(--hair);
+      padding: 18px 20px;
+      margin-bottom: 28px;
+    }
+
+    .month-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .month-btn {
+      background: transparent;
+      border: 1px solid var(--hair);
+      padding: 5px 11px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--link);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .month-btn:hover {
+      border-color: var(--link-hover);
+      color: var(--link-hover);
+      background: var(--paper);
+    }
+
+    .month-btn.active {
+      background: var(--link);
+      border-color: var(--link);
+      color: #FFFFFF;
+    }
+
+    .month-btn .m-cnt {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      opacity: 0.78;
+      margin-left: 4px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+    }
+
+    .cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      background: var(--paper);
+      border: 1px solid var(--hair);
+      padding: 5px 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: var(--ink2);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--link);
+      color: var(--link-hover);
+    }
+
+    .chip-btn.active {
+      border-color: var(--link);
+      background: #EEF6F1;
+      color: var(--link-hover);
+      font-weight: 600;
+    }
+
+    .search-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--hair);
+    }
+
+    .search-wrap {
+      flex: 1 1 260px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--link);
+      background: #FFFFFF;
+    }
+
+    .toggle-btn {
+      background: transparent;
+      border: 1px solid var(--rule);
+      padding: 7px 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: var(--link);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .toggle-btn:hover {
+      border-color: var(--link-hover);
+      color: var(--link-hover);
+    }
+
+    .toggle-btn.active {
+      background: var(--link);
+      border-color: var(--link);
+      color: #FFFFFF;
+    }
+
+    .reset-btn {
+      background: none;
+      border: none;
+      padding: 7px 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: var(--mute);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .reset-btn:hover {
+      color: var(--link-hover);
+    }
+
+    /* Results status */
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      color: var(--mute);
+    }
+
+    .results-meta strong {
+      color: var(--ink);
+    }
+
+    /* Month group heading */
+    .month-section {
+      margin-bottom: 56px;
+    }
+
+    .month-heading {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(30px, 3.2vw, 40px);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      line-height: 1.12;
+      color: var(--ink);
+      margin: 0 0 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .month-heading span {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      color: var(--mute);
+      font-weight: 400;
+    }
+
+    /* Editorial Table (matching common.css) */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1.5px solid var(--rule);
+      border-bottom: 1px solid var(--hair);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    thead th.col-cat {
+      text-align: right;
+    }
+
+    thead th {
+      background: var(--band);
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 13px;
+      text-align: left;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: bottom;
+    }
+
+    tbody td {
+      padding: 22px 18px;
+      border-bottom: 1px solid var(--hair);
+      vertical-align: top;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink2);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-date {
+      width: 158px;
+      white-space: nowrap;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: tabular-nums;
+      font-size: 14.5px;
+      color: var(--accent-text);
+      font-weight: 500;
+    }
+
+    .col-title {
+      color: var(--ink);
+    }
+
+    .col-cat {
+      width: 210px;
+      text-align: right;
+    }
+
+    .event-line {
+      margin: 0;
+    }
+
+    .event-line + .event-line {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--hair);
+    }
+
+    .event-prefix {
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin-bottom: 6px;
+    }
+
+    .region-tag {
+      display: block;
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .filter-row + .filter-row {
+      margin-top: 10px;
+    }
+
+    .cat-tag {
+      display: inline-block;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      color: var(--accent-text);
+      background: var(--band);
+      padding: 4px 10px;
+      white-space: nowrap;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .pill {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      padding: 3px 8px;
+      border: 1px solid var(--hair);
+      color: var(--mute);
+      background: var(--paper);
+    }
+
+    .pill-major {
+      border-color: #D9BFC5;
+      color: var(--accent-text);
+      background: #FDF7F8;
+    }
+
+    /* Empty / Future Year State */
+    .empty-state {
+      background: #FFFFFF;
+      border: 1px solid var(--hair);
+      padding: 48px 32px;
+      text-align: center;
+    }
+
+    .empty-state h2 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0 0 10px;
+    }
+
+    .empty-state p {
+      color: var(--mute);
+      max-width: 560px;
+      margin: 0 auto 20px;
+      font-size: 15px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 72px;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px 24px;
+      font-size: 13px;
+      color: var(--mute);
+    }
+
+    /* Floating Navigation Chevrons */
+    .nav-chevrons {
+      position: fixed;
+      right: 20px;
+      bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 90;
+    }
+
+    .nav-chevron {
+      background: none;
+      border: none;
+      padding: 6px;
+      cursor: pointer;
+      color: var(--link);
+      opacity: 0.48;
+      transition: opacity 0.18s ease, color 0.18s ease, transform 0.18s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-chevron:hover {
+      opacity: 1;
+      color: var(--link-hover);
+    }
+
+    .nav-chevron.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Tablet */
+    @media (max-width: 1120px) and (min-width: 861px) {
+      body {
+        padding: 48px 32px 80px;
+      }
+      tbody td, thead th {
+        padding: 16px 12px;
+      }
+      .thematic-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Mobile & Portrait Tablet: Stacked Editorial Cards */
+    @media (max-width: 860px) {
+      body {
+        padding: 28px 18px 72px;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .thematic-list {
+        grid-template-columns: 1fr;
+      }
+      table, thead, tbody, tr, td {
+        display: block;
+        width: 100%;
+      }
+      thead {
+        display: none;
+      }
+      table {
+        border: none;
+        background: transparent;
+      }
+      tbody tr {
+        background: #FFFFFF;
+        border: 1px solid var(--hair);
+        padding: 16px;
+        margin-bottom: 12px;
+      }
+      tbody td {
+        padding: 0;
+        border: none;
+        width: 100% !important;
+      }
+      .col-date {
+        margin-bottom: 6px;
+      }
+      .col-title {
+        margin-bottom: 10px;
+        font-size: 15px;
+      }
+      .col-cat {
+        margin-bottom: 10px;
+      }
+      .col-cat {
+        text-align: left;
+      }
+    }
+
+    /* Print */
+    @media print {
+      body {
+        padding: 0;
+        background: #FFFFFF;
+        color: #000000;
+        font-size: 11pt;
+      }
+      .doc-top .top-actions,
+      .year-bar,
+      .controls,
+      .nav-chevrons {
+        display: none !important;
+      }
+      .kpi-card, .thematic-band, table {
+        border-color: #BFBFBF;
+      }
+      thead th {
+        background: #F2F2F2 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .month-section {
+        break-inside: auto;
+      }
+      tbody tr {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-top">
+      <div class="eyebrow">Russian Center in Bălți · rc-usarb</div>
+      <div class="top-actions">
+        <a class="top-link" href="https://slavistica-usarb.github.io/" target="_blank" rel="noopener">Department of Slavic Studies · slavistica-usarb</a>
+        <span class="lang-switch" aria-label="Page language"><a href="index.html">RU</a> · <a href="index-ro.html">RO</a> · <strong aria-current="page">EN</strong></span>
+        <button type="button" class="btn-link" id="print-btn">Print / PDF</button>
+      </div>
+    </div>
+
+    <header>
+      <h1>Calendar of Memorable and Anniversary Dates</h1>
+      <p class="subtitle">Literary, historical, scientific, and cultural anniversaries for 2027–2031</p>
+    </header>
+
+    <nav class="year-bar" aria-label="Select year" id="year-bar"></nav>
+
+    <section class="kpi-grid" aria-label="Year summary">
+      <div class="kpi-card">
+        <div class="kpi-value" id="kpi-total">0</div>
+        <div class="kpi-label">Total dates in year</div>
+        <div class="kpi-sub" id="kpi-filtered">Showing: 0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value" id="kpi-major">0</div>
+        <div class="kpi-label">Milestone anniversaries</div>
+        <div class="kpi-sub">Multiples of 50 and 100 years</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value kpi-date" id="kpi-next">—</div>
+        <div class="kpi-label" id="kpi-next-label">Upcoming date</div>
+        <div class="kpi-sub" id="kpi-next-sub"></div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Filters and search">
+      <div class="month-strip" id="month-strip" role="tablist" aria-label="Filter by month"></div>
+
+      <div class="filter-row">
+        <div class="cat-chips" id="cat-chips" aria-label="Filter by field"></div>
+      </div>
+
+      <div class="filter-row">
+        <div class="cat-chips" id="region-chips" aria-label="Filter by region"></div>
+      </div>
+
+      <div class="search-toggles">
+        <div class="search-wrap">
+          <input type="search" id="search-input" class="search-input" placeholder="Search by name, work, or topic (e.g., Pushkin, Doga, satellite)..." aria-label="Search calendar">
+        </div>
+        <button type="button" class="toggle-btn" id="toggle-major" aria-pressed="false">Milestones only (50, 100…)</button>
+        <button type="button" class="reset-btn" id="reset-btn">Reset</button>
+      </div>
+    </section>
+
+    <div class="results-meta" id="results-meta"></div>
+
+    <main id="calendar-root"></main>
+
+    <footer>
+      <div>Russian Center in Bălți · <span>rc-usarb</span></div>
+      <div>© 2026 · Compiled and edited by Vladimir Brajuc</div>
+    </footer>
+  </div>
+
+  <div class="nav-chevrons" aria-label="Page navigation">
+    <button type="button" class="nav-chevron hidden" id="nav-top" title="Top" aria-label="Scroll to top">
+      <svg width="24" height="14" viewBox="0 0 24 14" fill="currentColor" aria-hidden="true">
+        <polygon points="12,0 24,12 21.8,14 12,4.2 2.2,14 0,12"/>
+      </svg>
+    </button>
+    <button type="button" class="nav-chevron" id="nav-bottom" title="Bottom" aria-label="Scroll to bottom">
+      <svg width="24" height="14" viewBox="0 0 24 14" fill="currentColor" aria-hidden="true">
+        <polygon points="12,14 0,2 2.2,0 12,9.8 21.8,0 24,2"/>
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    const MONTHS = [
+      { id: 0, short: "Full year", full: "Full year" },
+      { id: 1, short: "Jan", full: "January" },
+      { id: 2, short: "Feb", full: "February" },
+      { id: 3, short: "Mar", full: "March" },
+      { id: 4, short: "Apr", full: "April" },
+      { id: 5, short: "May", full: "May" },
+      { id: 6, short: "Jun", full: "June" },
+      { id: 7, short: "Jul", full: "July" },
+      { id: 8, short: "Aug", full: "August" },
+      { id: 9, short: "Sep", full: "September" },
+      { id: 10, short: "Oct", full: "October" },
+      { id: 11, short: "Nov", full: "November" },
+      { id: 12, short: "Dec", full: "December" }
+    ];
+
+    const CATEGORIES = [
+      { id: "all", label: "All fields" },
+      { id: "literature", label: "Literature & Books" },
+      { id: "cinema_theatre", label: "Cinema & Theater" },
+      { id: "music_art", label: "Music & Art" },
+      { id: "science_history", label: "Science & History" }
+    ];
+    const CAT_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c.label]));
+
+    const REGIONS = [
+      { id: "all", label: "All regions" },
+      { id: "world", label: "World" },
+      { id: "russia", label: "Russia" },
+      { id: "moldova_romania", label: "Moldova & Romania" }
+    ];
+    const REG_MAP = Object.fromEntries(REGIONS.map(r => [r.id, r.label]));
+
+    const CALENDAR_DATA = {
+      2027: {
+        thematic: [],
+        events: [{"month": 1, "day": 1, "dateLabel": "January 1", "title": "150th birth anniversary of Metropolitan of Bessarabia, educator, editor, and publisher Gurie Grosu (1877–1943)", "category": "science_history", "region": "moldova_romania", "isMajor": true, "id": "2027-001"}, {"month": 1, "day": 2, "dateLabel": "January 2", "title": "90th birth anniversary of literary historian, critic, and writer Marietta Chudakova (1937–2021)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-002"}, {"month": 1, "day": 2, "dateLabel": "January 2", "title": "190th birth anniversary of composer, pianist, conductor, and public figure Mily Balakirev (1837–1910); January 6 – 155th birth anniversary of composer and pianist Alexander Scriabin (1872–1915)", "category": "music_art", "region": "russia", "isMajor": false, "id": "2027-003"}, {"month": 1, "day": 3, "dateLabel": "January 3", "title": "135th birth anniversary of English writer, poet, and philologist J. R. R. Tolkien (1892–1973)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-004"}, {"month": 1, "day": 5, "dateLabel": "January 5", "title": "95th birth anniversary of Italian novelist, philosopher, and semiotician Umberto Eco (1932–2016)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-005"}, {"month": 1, "day": 6, "dateLabel": "January 6", "title": "130th birth anniversary of Romanian novelist Ionel Teodoreanu (1897–1954)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-006"}, {"month": 1, "day": 6, "dateLabel": "January 6", "title": "225th birth anniversary of Romanian poet, prose writer, translator, and scholar Ion Heliade-Rădulescu (1802–1872)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-007"}, {"month": 1, "day": 7, "dateLabel": "January 7", "title": "170th birth anniversary of philologist, linguist, paleographer, and Slavist Alexei Sobolevsky (1857–1929)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-008"}, {"month": 1, "day": 10, "dateLabel": "January 10", "title": "100th anniversary of the world premiere of Fritz Lang’s science-fiction film “Metropolis” (1927, Berlin)", "category": "cinema_theatre", "region": "world", "isMajor": true, "id": "2027-009"}, {"month": 1, "day": 12, "dateLabel": "January 12", "title": "120th birth anniversary of rocket engineer and spacecraft designer Sergei Korolev (1907–1966)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-010"}, {"month": 1, "day": 13, "dateLabel": "January 13", "title": "100th birth anniversary of Moldovan poet and translator Petru Zadnipru (1927–1976)", "category": "literature", "region": "moldova_romania", "isMajor": true, "id": "2027-011"}, {"month": 1, "day": 14, "dateLabel": "January 14", "title": "200th birth anniversary of geographer, botanist, and public figure Pyotr Semenov-Tyan-Shansky (1827–1914)", "category": "science_history", "region": "russia", "isMajor": true, "id": "2027-012"}, {"month": 1, "day": 15, "dateLabel": "January 15", "title": "405th anniversary of the baptism of French playwright and stage reformer Jean-Baptiste Molière (1622–1673)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-013"}, {"month": 1, "day": 16, "dateLabel": "January 16", "title": "160th birth anniversary of prose writer, literary scholar, and physician Vikenty Veresaev (1867–1945)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-014"}, {"month": 1, "day": 16, "dateLabel": "January 16", "title": "145th birth anniversary of painter and stage designer Aristarkh Lentulov (1882–1943); January 25 – 195th birth anniversary of landscape painter Ivan Shishkin (1832–1898); January 31 – 75th birth anniversary of graphic artist Nadya Rusheva (1952–1969)", "category": "music_art", "region": "russia", "isMajor": false, "id": "2027-015"}, {"month": 1, "day": 18, "dateLabel": "January 18", "title": "145th birth anniversary of English writer, poet, and playwright A. A. Milne (1882–1956)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-016"}, {"month": 1, "day": 22, "dateLabel": "January 22", "title": "105th birth anniversary of poet and translator Yuri Levitansky (1922–1996)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-017"}, {"month": 1, "day": 22, "dateLabel": "January 22", "title": "145th birth anniversary of philosopher, theologian, and polymath Pavel Florensky (1882–1937)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-018"}, {"month": 1, "day": 23, "dateLabel": "January 23", "title": "195th birth anniversary of French painter Édouard Manet (1832–1883)", "category": "music_art", "region": "world", "isMajor": false, "id": "2027-019"}, {"month": 1, "day": 25, "dateLabel": "January 25", "title": "145th birth anniversary of English novelist and literary critic Virginia Woolf (1882–1941)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-020"}, {"month": 1, "day": 25, "dateLabel": "January 25", "title": "Russian Students’ Day (Tatiana Day)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-021"}, {"month": 1, "day": 27, "dateLabel": "January 27", "title": "100th birth anniversary of Soviet and Moldovan film director Mikhail Kalik (1927–2017)", "category": "cinema_theatre", "region": "moldova_romania", "isMajor": true, "id": "2027-022"}, {"month": 1, "day": 27, "dateLabel": "January 27", "title": "195th birth anniversary of English writer and mathematician Lewis Carroll (Charles Lutwidge Dodgson, 1832–1898)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-023"}, {"month": 1, "day": 27, "dateLabel": "January 27", "title": "Day of Military Glory of Russia: Complete lifting of the Siege of Leningrad (1944)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-024"}, {"month": 1, "day": 28, "dateLabel": "January 28", "title": "130th birth anniversary of writer Valentin Kataev (1897–1986)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-025"}, {"month": 1, "day": 30, "dateLabel": "January 30", "title": "175th birth anniversary of Romanian playwright, prose writer, and journalist Ion Luca Caragiale (1852–1912)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-026"}, {"month": 1, "day": 31, "dateLabel": "January 31", "title": "230th birth anniversary of Austrian composer Franz Schubert (1797–1828)", "category": "music_art", "region": "world", "isMajor": false, "id": "2027-027"}, {"month": 2, "day": 1, "dateLabel": "February 1", "title": "170th birth anniversary of neurologist, psychiatrist, and physiologist Vladimir Bekhterev (1857–1927)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-028"}, {"month": 2, "day": 2, "dateLabel": "February 2", "title": "145th birth anniversary of Irish novelist and poet James Joyce (1882–1941)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-029"}, {"month": 2, "day": 2, "dateLabel": "February 2", "title": "Day of Military Glory of Russia: Soviet victory in the Battle of Stalingrad (1943)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-030"}, {"month": 2, "day": 4, "dateLabel": "February 4", "title": "310th anniversary of the publication in St. Petersburg of “The Honorable Mirror of Youth” (1717)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-031"}, {"month": 2, "day": 7, "dateLabel": "February 7", "title": "215th birth anniversary of English novelist Charles Dickens (1812–1870)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-032"}, {"month": 2, "day": 10, "dateLabel": "February 10", "title": "125th birth anniversary of Romanian novelist, playwright, and essayist Anton Holban (1902–1937)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-033"}, {"month": 2, "day": 10, "dateLabel": "February 10", "title": "Alexander Pushkin Memorial Day (1799–1837); 190th anniversary of the duel at Chernaya Rechka (1837); 190th anniversary of Mikhail Lermontov’s poem “Death of the Poet” (1837)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-034"}, {"month": 2, "day": 16, "dateLabel": "February 16", "title": "100th birth anniversary of Moldovan composer and educator Simion Lungul (1927–2002)", "category": "music_art", "region": "moldova_romania", "isMajor": true, "id": "2027-035"}, {"month": 2, "day": 17, "dateLabel": "February 17", "title": "120th birth anniversary of poet and playwright Dmitry Kedrin (1907–1945)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-036"}, {"month": 2, "day": 20, "dateLabel": "February 20", "title": "100th birth anniversary of American actor and director Sidney Poitier (1927–2022)", "category": "cinema_theatre", "region": "world", "isMajor": true, "id": "2027-037"}, {"month": 2, "day": 21, "dateLabel": "February 21", "title": "350th anniversary of the death of Dutch philosopher Baruch Spinoza (1632–1677)", "category": "science_history", "region": "world", "isMajor": true, "id": "2027-038"}, {"month": 2, "day": 26, "dateLabel": "February 26", "title": "225th birth anniversary of French novelist, poet, and playwright Victor Hugo (1802–1885)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-039"}, {"month": 2, "day": 27, "dateLabel": "February 27", "title": "125th birth anniversary of American novelist and Nobel laureate John Steinbeck (1902–1968)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-040"}, {"month": 2, "day": 28, "dateLabel": "February 28", "title": "105th birth anniversary of literary scholar, cultural historian, and semiotician Yuri Lotman (1922–1993)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-041"}, {"month": 2, "day": null, "dateLabel": "February", "title": "150th anniversary of the premiere of Pyotr Tchaikovsky’s ballet “Swan Lake” (1877); 175th anniversary of the public opening of the Hermitage Museum in St. Petersburg (1852)", "category": "music_art", "region": "russia", "isMajor": true, "id": "2027-042"}, {"month": 3, "day": 1, "dateLabel": "March 1", "title": "135th birth anniversary of Japanese short-story master Ryūnosuke Akutagawa (1892–1927)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-043"}, {"month": 3, "day": 1, "dateLabel": "March 1", "title": "160th anniversary of the founding of the literary journal “Convorbiri literare” by the “Junimea” society in Iași (1867)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-044"}, {"month": 3, "day": 1, "dateLabel": "March 1", "title": "190th birth anniversary of Romanian and Moldovan literary classic Ion Creangă (1837–1889)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-045"}, {"month": 3, "day": 1, "dateLabel": "March 1", "title": "90th birth anniversary of Moldovan composer and academician Eugen Doga (1937–2025)", "category": "music_art", "region": "moldova_romania", "isMajor": false, "id": "2027-046"}, {"month": 3, "day": 5, "dateLabel": "March 5", "title": "200th anniversary of the death of Italian physicist Alessandro Volta (1745–1827)", "category": "science_history", "region": "world", "isMajor": true, "id": "2027-047"}, {"month": 3, "day": 6, "dateLabel": "March 6", "title": "100th birth anniversary of Colombian novelist and Nobel laureate Gabriel García Márquez (1927–2014)", "category": "literature", "region": "world", "isMajor": true, "id": "2027-048"}, {"month": 3, "day": 9, "dateLabel": "March 9", "title": "100th birth anniversary of choral conductor and educator Veronica Garștea, the first female conductor in the Republic of Moldova (1927–2012)", "category": "music_art", "region": "moldova_romania", "isMajor": true, "id": "2027-049"}, {"month": 3, "day": 12, "dateLabel": "March 12", "title": "90th birth anniversary of operatic tenor and People’s Artist of the USSR Zurab Sotkilava (1937–2017)", "category": "music_art", "region": "russia", "isMajor": false, "id": "2027-050"}, {"month": 3, "day": 13, "dateLabel": "March 13", "title": "120th birth anniversary of Romanian historian of religion, philosopher, and novelist Mircea Eliade (1907–1986)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-051"}, {"month": 3, "day": 13, "dateLabel": "March 13", "title": "90th birth anniversary of novelist Vladimir Makanin (1937–2017)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-052"}, {"month": 3, "day": 16, "dateLabel": "March 16", "title": "70th anniversary of the death of Romanian sculptor Constantin Brâncuși, pioneer of modern sculpture (1876–1957)", "category": "music_art", "region": "moldova_romania", "isMajor": false, "id": "2027-053"}, {"month": 3, "day": 20, "dateLabel": "March 20", "title": "175th anniversary of the publication of Harriet Beecher Stowe’s novel “Uncle Tom’s Cabin” (1852)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-054"}, {"month": 3, "day": 24, "dateLabel": "March 24", "title": "120th birth anniversary of writer and memoirist Lydia Chukovskaya (1907–1996)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-055"}, {"month": 3, "day": 25, "dateLabel": "March 25", "title": "85th birth anniversary of Romanian poet, prose writer, and essayist Ana Blandiana (b. 1942)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-056"}, {"month": 3, "day": 26, "dateLabel": "March 26", "title": "200th anniversary of the death of German composer Ludwig van Beethoven (1770–1827)", "category": "music_art", "region": "world", "isMajor": true, "id": "2027-057"}, {"month": 3, "day": 27, "dateLabel": "March 27", "title": "100th birth anniversary of cellist, conductor, and public figure Mstislav Rostropovich (1927–2007)", "category": "music_art", "region": "russia", "isMajor": true, "id": "2027-058"}, {"month": 3, "day": 31, "dateLabel": "March 31", "title": "145th birth anniversary of poet, writer, critic, and translator Korney Chukovsky (1882–1969); 110th anniversary of the tale “The Crocodile” (1917); 105th anniversary of “Moydodyr” and “The Monster Cockroach” (1922)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-059"}, {"month": 3, "day": 31, "dateLabel": "March 31", "title": "205th birth anniversary of writer, translator, and art critic Dmitry Grigorovich (1822–1900)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-060"}, {"month": 3, "day": 31, "dateLabel": "March 31", "title": "300th anniversary of the death of English physicist and mathematician Isaac Newton (1642–1727; March 20 Old Style)", "category": "science_history", "region": "world", "isMajor": true, "id": "2027-061"}, {"month": 3, "day": null, "dateLabel": "March", "title": "Anniversary books: 185th anniversary of the first volume of Nikolai Gogol’s “Dead Souls” (1842); 180th anniversary of Ivan Turgenev’s “A Sportsman’s Sketches” (1847) and Ivan Goncharov’s “A Common Story” (1847)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-062"}, {"month": 4, "day": 4, "dateLabel": "April 4", "title": "95th birth anniversary of film director and screenwriter Andrei Tarkovsky (1932–1986)", "category": "cinema_theatre", "region": "russia", "isMajor": false, "id": "2027-063"}, {"month": 4, "day": 4, "dateLabel": "April 4", "title": "165th birth anniversary of painter and graphic artist Leonid Pasternak (1862–1945)", "category": "music_art", "region": "russia", "isMajor": false, "id": "2027-064"}, {"month": 4, "day": 6, "dateLabel": "April 6", "title": "70th birth anniversary of Moldovan composer, pianist, and educator Ghenadie Ciobanu (b. 1957)", "category": "music_art", "region": "moldova_romania", "isMajor": false, "id": "2027-065"}, {"month": 4, "day": 10, "dateLabel": "April 10", "title": "90th birth anniversary of poet Bella Akhmadulina (1937–2010)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-066"}, {"month": 4, "day": 18, "dateLabel": "April 18", "title": "Day of Military Glory of Russia: 785th anniversary of Prince Alexander Nevsky’s victory on Lake Peipus (Battle on the Ice, 1242)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-067"}, {"month": 4, "day": 19, "dateLabel": "April 19", "title": "125th birth anniversary of novelist Veniamin Kaverin (1902–1989)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-068"}, {"month": 4, "day": 20, "dateLabel": "April 20", "title": "100th birth anniversary of actor Pavel Luspekaev (1927–1970)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-069"}, {"month": 4, "day": 22, "dateLabel": "April 22", "title": "90th birth anniversary of American actor Jack Nicholson (b. 1937)", "category": "cinema_theatre", "region": "world", "isMajor": false, "id": "2027-070"}, {"month": 4, "day": 23, "dateLabel": "April 23", "title": "125th birth anniversary of Icelandic novelist and Nobel laureate Halldór Laxness (1902–1998)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-071"}, {"month": 4, "day": 25, "dateLabel": "April 25", "title": "120th birth anniversary of composer Vasily Solovyov-Sedoi (1907–1979)", "category": "music_art", "region": "russia", "isMajor": false, "id": "2027-072"}, {"month": 4, "day": 27, "dateLabel": "April 27", "title": "100th birth anniversary of actor Yevgeny Morgunov (1927–1999)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-073"}, {"month": 4, "day": 28, "dateLabel": "April 28", "title": "125th birth anniversary of children’s author Valentina Oseeva (1902–1969)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-074"}, {"month": 4, "day": 30, "dateLabel": "April 30", "title": "250th birth anniversary of German mathematician and astronomer Carl Friedrich Gauss (1777–1855)", "category": "science_history", "region": "world", "isMajor": true, "id": "2027-075"}, {"month": 5, "day": 1, "dateLabel": "May 1", "title": "125th birth anniversary of literary historian Grigory Gukovsky (1902–1950)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-076"}, {"month": 5, "day": 1, "dateLabel": "May 1", "title": "90th birth anniversary of Moldovan poet, publicist, and scientist Ion Vatamanu (1937–1993)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-077"}, {"month": 5, "day": 2, "dateLabel": "May 2", "title": "100th birth anniversary of film director and screenwriter Alexei Korenev (1927–1995)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-078"}, {"month": 5, "day": 5, "dateLabel": "May 5", "title": "100th anniversary of the publication of Virginia Woolf’s novel “To the Lighthouse” (1927)", "category": "literature", "region": "world", "isMajor": true, "id": "2027-079"}, {"month": 5, "day": 8, "dateLabel": "May 8", "title": "90th birth anniversary of American novelist Thomas Pynchon (b. 1937)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-080"}, {"month": 5, "day": 9, "dateLabel": "May 9", "title": "150th birth anniversary of surgeon, scholar, and Archbishop St. Luke of Crimea (Valentin Voyno-Yasenetsky, 1877–1961)", "category": "science_history", "region": "russia", "isMajor": true, "id": "2027-081"}, {"month": 5, "day": 14, "dateLabel": "May 14", "title": "300th anniversary of the baptism of English painter Thomas Gainsborough (1727–1788)", "category": "music_art", "region": "world", "isMajor": true, "id": "2027-082"}, {"month": 5, "day": 16, "dateLabel": "May 16", "title": "70th anniversary of the founding of the “Vasile Alecsandri” National Theater in Bălți (1957)", "category": "cinema_theatre", "region": "moldova_romania", "isMajor": false, "id": "2027-083"}, {"month": 5, "day": 16, "dateLabel": "May 16", "title": "140th birth anniversary of Silver Age poet Igor Severyanin (1887–1941)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-084"}, {"month": 5, "day": 20, "dateLabel": "May 20", "title": "145th birth anniversary of Norwegian novelist and Nobel laureate Sigrid Undset (1882–1949)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-085"}, {"month": 5, "day": 20, "dateLabel": "May 20", "title": "100th anniversary of Charles Lindbergh’s first nonstop solo transatlantic flight (May 20–21, 1927)", "category": "science_history", "region": "world", "isMajor": true, "id": "2027-086"}, {"month": 5, "day": 22, "dateLabel": "May 22", "title": "120th birth anniversary of British actor and director Laurence Olivier (1907–1989)", "category": "cinema_theatre", "region": "world", "isMajor": false, "id": "2027-087"}, {"month": 5, "day": 28, "dateLabel": "May 28", "title": "150th birth anniversary of poet, painter, and critic Maximilian Voloshin (1877–1932)", "category": "music_art", "region": "russia", "isMajor": true, "id": "2027-088"}, {"month": 5, "day": 29, "dateLabel": "May 29", "title": "100th birth anniversary of actor Igor Dmitriev (1927–2008)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-089"}, {"month": 5, "day": 30, "dateLabel": "May 30", "title": "115th birth anniversary of lyricist and poet Lev Oshanin (1912–1996)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-090"}, {"month": 5, "day": 30, "dateLabel": "May 30", "title": "100th anniversary of the premiere of Igor Stravinsky’s opera-oratorio “Oedipus Rex” (1927)", "category": "music_art", "region": "russia", "isMajor": true, "id": "2027-091"}, {"month": 5, "day": 31, "dateLabel": "May 31", "title": "135th birth anniversary of writer Konstantin Paustovsky (1892–1968); 90th anniversary of the short-story collection “Constellation of the Hunting Dogs” (1937)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-092"}, {"month": 5, "day": 31, "dateLabel": "May 31", "title": "165th birth anniversary of painter Mikhail Nesterov (1862–1942)", "category": "music_art", "region": "russia", "isMajor": false, "id": "2027-093"}, {"month": 6, "day": 2, "dateLabel": "June 2", "title": "90th birth anniversary of poet Yunna Morits (b. 1937)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-094"}, {"month": 6, "day": 8, "dateLabel": "June 8", "title": "190th birth anniversary of Peredvizhniki painter and portraitist Ivan Kramskoi (1837–1887)", "category": "music_art", "region": "russia", "isMajor": false, "id": "2027-095"}, {"month": 6, "day": 12, "dateLabel": "June 12", "title": "200th birth anniversary of Swiss writer Johanna Spyri (1827–1901)", "category": "literature", "region": "world", "isMajor": true, "id": "2027-096"}, {"month": 6, "day": 14, "dateLabel": "June 14", "title": "95th birth anniversary of Moldovan children’s author Spiridon Vangheli (1932–2024)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-097"}, {"month": 6, "day": 14, "dateLabel": "June 14", "title": "100th anniversary of the premiere of Reinhold Glière’s ballet “The Red Poppy” at the Bolshoi Theater (1927)", "category": "music_art", "region": "russia", "isMajor": true, "id": "2027-098"}, {"month": 6, "day": 18, "dateLabel": "June 18", "title": "215th birth anniversary of novelist and critic Ivan Goncharov (1812–1891)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-099"}, {"month": 6, "day": 21, "dateLabel": "June 21", "title": "230th birth anniversary of poet and playwright Wilhelm Küchelbecker (1797–1846)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-100"}, {"month": 6, "day": 22, "dateLabel": "June 22", "title": "120th birth anniversary of children’s writer Andrei Nekrasov (1907–1987); June 26 – 120th birth anniversary of poet and translator Arseny Tarkovsky (1907–1989)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-101"}, {"month": 6, "day": 23, "dateLabel": "June 23", "title": "115th birth anniversary of British mathematician and logician Alan Turing (1912–1954)", "category": "science_history", "region": "world", "isMajor": false, "id": "2027-102"}, {"month": 6, "day": 25, "dateLabel": "June 25", "title": "175th birth anniversary of Spanish (Catalan) architect Antoni Gaudí (1852–1926)", "category": "music_art", "region": "world", "isMajor": false, "id": "2027-103"}, {"month": 6, "day": 26, "dateLabel": "June 26", "title": "135th birth anniversary of American novelist and Nobel laureate Pearl S. Buck (1892–1973)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-104"}, {"month": 6, "day": 28, "dateLabel": "June 28", "title": "450th birth anniversary of Flemish painter Peter Paul Rubens (1577–1640)", "category": "music_art", "region": "world", "isMajor": true, "id": "2027-105"}, {"month": 6, "day": null, "dateLabel": "June", "title": "100th anniversary of the publication of Hermann Hesse’s novel “Steppenwolf” (1927)", "category": "literature", "region": "world", "isMajor": true, "id": "2027-106"}, {"month": 7, "day": 2, "dateLabel": "July 2", "title": "150th birth anniversary of German-Swiss novelist and Nobel laureate Hermann Hesse (1877–1962)", "category": "literature", "region": "world", "isMajor": true, "id": "2027-107"}, {"month": 7, "day": 3, "dateLabel": "July 3", "title": "90th birth anniversary of British playwright and screenwriter Tom Stoppard (1937–2025)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-108"}, {"month": 7, "day": 4, "dateLabel": "July 4", "title": "100th birth anniversary of Italian actress Gina Lollobrigida (1927–2023)", "category": "cinema_theatre", "region": "world", "isMajor": true, "id": "2027-109"}, {"month": 7, "day": 5, "dateLabel": "July 5", "title": "225th birth anniversary of Russian naval commander Admiral Pavel Nakhimov (1802–1855)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-110"}, {"month": 7, "day": 6, "dateLabel": "July 6", "title": "150th birth anniversary of writer Alexei Remizov (1877–1957)", "category": "literature", "region": "russia", "isMajor": true, "id": "2027-111"}, {"month": 7, "day": 6, "dateLabel": "July 6", "title": "120th birth anniversary of Mexican painter Frida Kahlo (1907–1954)", "category": "music_art", "region": "world", "isMajor": false, "id": "2027-112"}, {"month": 7, "day": 7, "dateLabel": "July 7", "title": "140th birth anniversary of painter Marc Chagall (1887–1985); July 7 – 135th birth anniversary of painter Pavel Korin (1892–1967); July 29 – 210th birth anniversary of marine painter Ivan Aivazovsky (1817–1900)", "category": "music_art", "region": "russia", "isMajor": false, "id": "2027-113"}, {"month": 7, "day": 14, "dateLabel": "July 14", "title": "165th birth anniversary of Austrian painter Gustav Klimt (1862–1918)", "category": "music_art", "region": "world", "isMajor": false, "id": "2027-114"}, {"month": 7, "day": 21, "dateLabel": "July 21", "title": "120th anniversary of the death of Romanian painter Nicolae Grigorescu, one of the founders of modern Romanian painting (1838–1907)", "category": "music_art", "region": "moldova_romania", "isMajor": false, "id": "2027-115"}, {"month": 7, "day": 24, "dateLabel": "July 24", "title": "225th birth anniversary of French novelist and playwright Alexandre Dumas (1802–1870)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-116"}, {"month": 7, "day": 28, "dateLabel": "July 28", "title": "205th birth anniversary of poet and literary critic Apollon Grigoryev (1822–1864)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-117"}, {"month": 7, "day": 30, "dateLabel": "July 30", "title": "100th birth anniversary of Moldovan philologist, linguist, and academician Silviu Berejan (1927–2007)", "category": "science_history", "region": "moldova_romania", "isMajor": true, "id": "2027-118"}, {"month": 8, "day": 1, "dateLabel": "August 1", "title": "100th anniversary of the establishment of Leningrad Oblast (1927)", "category": "science_history", "region": "russia", "isMajor": true, "id": "2027-119"}, {"month": 8, "day": 1, "dateLabel": "August 1", "title": "100th birth anniversary of Moldovan surgeon, scholar, and public health organizer Nicolae Testemițanu (1927–1986)", "category": "science_history", "region": "moldova_romania", "isMajor": true, "id": "2027-120"}, {"month": 8, "day": 4, "dateLabel": "August 4", "title": "270th birth anniversary of portrait painter Vladimir Borovikovsky (1757–1825)", "category": "music_art", "region": "russia", "isMajor": false, "id": "2027-121"}, {"month": 8, "day": 5, "dateLabel": "August 5", "title": "105th birth anniversary of Romanian novelist Marin Preda (1922–1980)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-122"}, {"month": 8, "day": 8, "dateLabel": "August 8", "title": "100th birth anniversary of writer Yuri Kazakov (1927–1982); August 22 – 100th birth anniversary of actress Irina Skobtseva (1927–2020)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-123"}, {"month": 8, "day": 10, "dateLabel": "August 10", "title": "115th birth anniversary of Brazilian novelist Jorge Amado (1912–2001)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-124"}, {"month": 8, "day": 10, "dateLabel": "August 10", "title": "100th birth anniversary of Moldovan lyric soprano Valentina Savițchi (1927–2020)", "category": "music_art", "region": "moldova_romania", "isMajor": true, "id": "2027-125"}, {"month": 8, "day": 14, "dateLabel": "August 14", "title": "570th anniversary of the Mainz Psalter (1457) — the first European printed book to include a publication date and printers’ names", "category": "science_history", "region": "world", "isMajor": false, "id": "2027-126"}, {"month": 8, "day": 20, "dateLabel": "August 20", "title": "90th birth anniversary of film director, screenwriter, and stage director Andrei Konchalovsky (b. 1937)", "category": "cinema_theatre", "region": "russia", "isMajor": false, "id": "2027-127"}, {"month": 8, "day": 20, "dateLabel": "August 20", "title": "200th birth anniversary of Belgian novelist Charles De Coster (1827–1879)", "category": "literature", "region": "world", "isMajor": true, "id": "2027-128"}, {"month": 8, "day": 22, "dateLabel": "August 22", "title": "165th birth anniversary of French composer Claude Debussy (1862–1918)", "category": "music_art", "region": "world", "isMajor": false, "id": "2027-129"}, {"month": 8, "day": 29, "dateLabel": "August 29", "title": "395th birth anniversary of English philosopher John Locke (1632–1704)", "category": "science_history", "region": "world", "isMajor": false, "id": "2027-130"}, {"month": 8, "day": 30, "dateLabel": "August 30", "title": "230th birth anniversary of English novelist Mary Shelley (1797–1851)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-131"}, {"month": 8, "day": null, "dateLabel": "August", "title": "215th anniversary of the Battle of Borodino (1812); 190th anniversary of Mikhail Lermontov’s poem “Borodino” (1837)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-132"}, {"month": 9, "day": 3, "dateLabel": "September 3", "title": "100th birth anniversary of writer and literary scholar Ales Adamovich (1927–1994)", "category": "literature", "region": "russia", "isMajor": true, "id": "2027-133"}, {"month": 9, "day": 3, "dateLabel": "September 3", "title": "85th birth anniversary of Moldovan literary critic, Eminescu scholar, and academician Mihai Cimpoi (b. 1942)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-134"}, {"month": 9, "day": 5, "dateLabel": "September 5", "title": "210th birth anniversary of poet, novelist, and playwright Alexei K. Tolstoy (1817–1875)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-135"}, {"month": 9, "day": 6, "dateLabel": "September 6", "title": "210th birth anniversary of Romanian historian, publicist, literary critic, and statesman Mihail Kogălniceanu (1817–1891)", "category": "science_history", "region": "moldova_romania", "isMajor": false, "id": "2027-136"}, {"month": 9, "day": 7, "dateLabel": "September 7", "title": "120th anniversary of the death of Romanian and Bessarabian writer, philologist, and historian Bogdan Petriceicu Hasdeu (1838–1907)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-137"}, {"month": 9, "day": 11, "dateLabel": "September 11", "title": "215th anniversary of the founding of Fort Ross in California (1812)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-138"}, {"month": 9, "day": 16, "dateLabel": "September 16", "title": "100th birth anniversary of American actor Peter Falk (1927–2011)", "category": "cinema_theatre", "region": "world", "isMajor": true, "id": "2027-139"}, {"month": 9, "day": 17, "dateLabel": "September 17", "title": "170th birth anniversary of scientist, inventor, and pioneer of astronautics Konstantin Tsiolkovsky (1857–1935)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-140"}, {"month": 9, "day": 21, "dateLabel": "September 21", "title": "90th anniversary of the publication of J. R. R. Tolkien’s fantasy novel “The Hobbit” (1937)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-141"}, {"month": 9, "day": 25, "dateLabel": "September 25", "title": "95th birth anniversary of Canadian pianist Glenn Gould (1932–1982)", "category": "music_art", "region": "world", "isMajor": false, "id": "2027-142"}, {"month": 9, "day": 26, "dateLabel": "September 26", "title": "95th birth anniversary of novelist, poet, and playwright Vladimir Voinovich (1932–2018); September 29 – 210th birth anniversary of playwright Alexander Sukhovo-Kobylin (1817–1903)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-143"}, {"month": 9, "day": 29, "dateLabel": "September 29", "title": "480th birth anniversary of Spanish writer Miguel de Cervantes (1547–1616)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-144"}, {"month": 9, "day": null, "dateLabel": "September", "title": "1165th anniversary of the origins of Russian statehood (862); 880th anniversary of the first chronicle mention of Moscow (1147); 165th anniversary of the founding of the St. Petersburg Conservatory (September 20, 1862)", "category": "music_art", "region": "russia", "isMajor": false, "id": "2027-145"}, {"month": 10, "day": 1, "dateLabel": "October 1", "title": "100th anniversary of the founding of the Lenkom State Theater in Moscow (1927)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-146"}, {"month": 10, "day": 1, "dateLabel": "October 1", "title": "100th birth anniversary of actor and stage director Oleg Yefremov (1927–2000)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-147"}, {"month": 10, "day": 3, "dateLabel": "October 3", "title": "100th birth anniversary of film director and screenwriter Igor Talankin (1927–2010)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-148"}, {"month": 10, "day": 4, "dateLabel": "October 4", "title": "70th anniversary of the launch of “Sputnik 1”, the world’s first artificial Earth satellite (1957)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-149"}, {"month": 10, "day": 5, "dateLabel": "October 5", "title": "World Teachers’ Day", "category": "science_history", "region": "world", "isMajor": false, "id": "2027-150"}, {"month": 10, "day": 6, "dateLabel": "October 6", "title": "100th anniversary of the premiere of “The Jazz Singer” (1927) — dawn of the sound-film era", "category": "cinema_theatre", "region": "world", "isMajor": true, "id": "2027-151"}, {"month": 10, "day": 7, "dateLabel": "October 7", "title": "100th birth anniversary of actress Raisa Kurkina (b. 1927)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-152"}, {"month": 10, "day": 8, "dateLabel": "October 8", "title": "135th birth anniversary of poet, prose writer, and playwright Marina Tsvetaeva (1892–1941)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-153"}, {"month": 10, "day": 9, "dateLabel": "October 9", "title": "135th birth anniversary of Yugoslav novelist and Nobel laureate Ivo Andrić (1892–1975)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-154"}, {"month": 10, "day": 14, "dateLabel": "October 14", "title": "100th birth anniversary of British actor Roger Moore (1927–2017)", "category": "cinema_theatre", "region": "world", "isMajor": true, "id": "2027-155"}, {"month": 10, "day": 16, "dateLabel": "October 16", "title": "100th birth anniversary of German novelist and Nobel laureate Günter Grass (1927–2015)", "category": "literature", "region": "world", "isMajor": true, "id": "2027-156"}, {"month": 10, "day": 18, "dateLabel": "October 18", "title": "120th birth anniversary of Romanian playwright, novelist, and essayist Mihail Sebastian (1907–1945)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-157"}, {"month": 10, "day": 18, "dateLabel": "October 18", "title": "155th birth anniversary of poet and prose writer Mikhail Kuzmin (1872–1936); October 23 – 95th birth anniversary of writer Vasily Belov (1932–2012)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-158"}, {"month": 10, "day": 18, "dateLabel": "October 18", "title": "250th birth anniversary of German playwright and prose writer Heinrich von Kleist (1777–1811)", "category": "literature", "region": "world", "isMajor": true, "id": "2027-159"}, {"month": 10, "day": 18, "dateLabel": "October 18", "title": "180th birth anniversary of electrical engineer and incandescent lamp inventor Alexander Lodygin (1847–1923)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-160"}, {"month": 10, "day": 19, "dateLabel": "October 19", "title": "150th anniversary of the opening of the “Bogdan Petriceicu Hasdeu” Municipal Library in Chișinău (1877)", "category": "literature", "region": "moldova_romania", "isMajor": true, "id": "2027-161"}, {"month": 10, "day": 19, "dateLabel": "October 19", "title": "180th anniversary of the publication of Charlotte Brontë’s novel “Jane Eyre” (1847)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-162"}, {"month": 10, "day": 20, "dateLabel": "October 20", "title": "100th birth anniversary of actor Igor Gorbachev (1927–2003)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-163"}, {"month": 10, "day": 26, "dateLabel": "October 26", "title": "185th birth anniversary of battle painter Vasily Vereshchagin (1842–1904)", "category": "music_art", "region": "russia", "isMajor": false, "id": "2027-164"}, {"month": 10, "day": null, "dateLabel": "October", "title": "Anniversary books: 165th anniversary of Ivan Turgenev’s “Fathers and Sons” (1862); 160th anniversary of the first separate edition of Fyodor Dostoevsky’s “Crime and Punishment” (1867); 150th anniversary of Leo Tolstoy’s “Anna Karenina” (1877); 100th anniversary of Mikhail Bulgakov’s “The White Guard” (1927)", "category": "literature", "region": "russia", "isMajor": true, "id": "2027-165"}, {"month": 10, "day": null, "dateLabel": "October", "title": "415th anniversary of the liberation of Moscow by the people’s militia led by Kuzma Minin and Dmitry Pozharsky (1612)", "category": "science_history", "region": "russia", "isMajor": false, "id": "2027-166"}, {"month": 11, "day": 3, "dateLabel": "November 3", "title": "140th birth anniversary of poet, playwright, and translator Samuil Marshak (1887–1964)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-167"}, {"month": 11, "day": 5, "dateLabel": "November 5", "title": "100th anniversary of the premiere of Dmitri Shostakovich’s Symphony No. 2 (1927)", "category": "music_art", "region": "russia", "isMajor": true, "id": "2027-168"}, {"month": 11, "day": 7, "dateLabel": "November 7", "title": "160th birth anniversary of Polish-French physicist and chemist Marie Skłodowska-Curie (1867–1934)", "category": "science_history", "region": "world", "isMajor": false, "id": "2027-169"}, {"month": 11, "day": 11, "dateLabel": "November 11", "title": "105th birth anniversary of American satirical novelist Kurt Vonnegut (1922–2007)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-170"}, {"month": 11, "day": 14, "dateLabel": "November 14", "title": "120th birth anniversary of Swedish children’s author Astrid Lindgren (1907–2002)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-171"}, {"month": 11, "day": 16, "dateLabel": "November 16", "title": "75th birth anniversary of Moldovan poet, essayist, and translator Arcadie Suceveanu (b. 1952)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-172"}, {"month": 11, "day": 18, "dateLabel": "November 18", "title": "100th birth anniversary of film director, screenwriter, and poet Eldar Ryazanov (1927–2015)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-173"}, {"month": 11, "day": 20, "dateLabel": "November 20", "title": "100th birth anniversary of actor Mikhail Ulyanov (1927–2007)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-174"}, {"month": 11, "day": 22, "dateLabel": "November 22", "title": "Day of Dictionaries and Encyclopedias; 195th anniversary of Vladimir Dal’s “Russian Fairy Tales” (1832); 155th anniversary of Leo Tolstoy’s “ABC Book” (1872)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-175"}, {"month": 11, "day": 28, "dateLabel": "November 28", "title": "120th birth anniversary of Italian novelist Alberto Moravia (1907–1990)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-176"}, {"month": 11, "day": 29, "dateLabel": "November 29", "title": "225th birth anniversary of German fairy-tale writer Wilhelm Hauff (1802–1827)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-177"}, {"month": 11, "day": 30, "dateLabel": "November 30", "title": "90th birth anniversary of British film director and producer Ridley Scott (b. 1937)", "category": "cinema_theatre", "region": "world", "isMajor": false, "id": "2027-178"}, {"month": 11, "day": null, "dateLabel": "November", "title": "Anniversary books: 175th anniversary of Leo Tolstoy’s novella “Childhood” (1852); 140th anniversary of Anton Chekhov’s short story “Kashtanka” (1887)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-179"}, {"month": 12, "day": 3, "dateLabel": "December 3", "title": "120th birth anniversary of poet and translator Zinaida Aleksandrova (1907–1983); December 8 – 225th birth anniversary of poet Alexander Odoevsky (1802–1839)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-180"}, {"month": 12, "day": 3, "dateLabel": "December 3", "title": "170th birth anniversary of Polish-British novelist Joseph Conrad (1857–1924)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-181"}, {"month": 12, "day": 6, "dateLabel": "December 6", "title": "100th birth anniversary of film director and screenwriter Vladimir Naumov (1927–2021)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-182"}, {"month": 12, "day": 13, "dateLabel": "December 13", "title": "100th birth anniversary of actor Leonid Markov (1927–1991)", "category": "cinema_theatre", "region": "russia", "isMajor": true, "id": "2027-183"}, {"month": 12, "day": 13, "dateLabel": "December 13", "title": "230th birth anniversary of German poet and publicist Heinrich Heine (1797–1856)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-184"}, {"month": 12, "day": 17, "dateLabel": "December 17", "title": "80th birth anniversary of Moldovan poet Vasile Romanciuc (b. 1947)", "category": "literature", "region": "moldova_romania", "isMajor": false, "id": "2027-185"}, {"month": 12, "day": 27, "dateLabel": "December 27", "title": "205th birth anniversary of French chemist and microbiologist Louis Pasteur (1822–1895)", "category": "science_history", "region": "world", "isMajor": false, "id": "2027-186"}, {"month": 12, "day": 31, "dateLabel": "December 31", "title": "90th birth anniversary of British-American actor Anthony Hopkins (b. 1937)", "category": "cinema_theatre", "region": "world", "isMajor": false, "id": "2027-187"}, {"month": 12, "day": null, "dateLabel": "December", "title": "180th anniversary of the publication of Emily Brontë’s novel “Wuthering Heights” (1847)", "category": "literature", "region": "world", "isMajor": false, "id": "2027-188"}, {"month": 12, "day": null, "dateLabel": "December", "title": "Anniversary books: 235th anniversary of Nikolai Karamzin’s novella “Poor Liza” (1792); 195th anniversary of Nikolai Gogol’s “Evenings on a Farm Near Dikanka” (1832) and Alexander Pushkin’s “The Tale of Tsar Saltan” (1832); 120th anniversary of Alexander Blok’s poetic cycle “The Snow Mask” (1907)", "category": "literature", "region": "russia", "isMajor": false, "id": "2027-189"}, {"month": 12, "day": null, "dateLabel": "December", "title": "990th anniversary of the founding of the first library of Kievan Rus’ by Yaroslav the Wise at Saint Sophia Cathedral in Kyiv (1037); 270th anniversary of the founding of the Russian Academy of Arts (1757)", "category": "music_art", "region": "russia", "isMajor": false, "id": "2027-190"}]
+      },
+      2028: {
+        thematic: [],
+        events: []
+      },
+      2029: {
+        thematic: [],
+        events: []
+      },
+      2030: {
+        thematic: [],
+        events: []
+      },
+      2031: {
+        thematic: [],
+        events: []
+      }
+    };
+
+    const state = {
+      year: 2027,
+      month: 0,
+      category: "all",
+      region: "all",
+      onlyMajor: false,
+      query: ""
+    };
+
+    const yearBar = document.getElementById("year-bar");
+    const monthStrip = document.getElementById("month-strip");
+    const catChips = document.getElementById("cat-chips");
+    const searchInput = document.getElementById("search-input");
+    const toggleMajor = document.getElementById("toggle-major");
+    const resetBtn = document.getElementById("reset-btn");
+    const resultsMeta = document.getElementById("results-meta");
+    const calendarRoot = document.getElementById("calendar-root");
+
+    function formatEventTitle(raw) {
+      let prefix = "";
+      let body = raw;
+      const pm = body.match(/^(Anniversary books)\s*:\s*(.+)$/i);
+      if (pm) {
+        prefix = `<div class="event-prefix">${escapeHtml(pm[1])}</div>`;
+        body = pm[2];
+      }
+      const parts = body.split(/\s*;\s*/).map(p => p.trim()).filter(Boolean);
+      if (parts.length <= 1) {
+        return prefix + `<p class="event-line">${escapeHtml(body)}</p>`;
+      }
+      return prefix + parts.map(p => `<p class="event-line">${escapeHtml(p)}</p>`).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getFilteredEvents(events) {
+      const q = state.query.trim().toLowerCase();
+      return events.filter(ev => {
+        if (state.month !== 0 && ev.month !== state.month) return false;
+        if (state.category !== "all" && ev.category !== state.category) return false;
+        if (state.region !== "all" && ev.region !== state.region) return false;
+        if (state.onlyMajor && !ev.isMajor) return false;
+        if (q) {
+          const hay = (ev.title + " " + ev.dateLabel + " " + (CAT_MAP[ev.category] || "") + " " + (REG_MAP[ev.region] || "")).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function findNearestEvent(year, events) {
+      if (!events.length) return null;
+      const now = new Date();
+      const currentYear = now.getFullYear();
+      if (year > currentYear) {
+        return { ev: events[0], label: "First date of the year" };
+      }
+      if (year < currentYear) {
+        return { ev: events[events.length - 1], label: "Final date of the year" };
+      }
+      const todayCode = (now.getMonth() + 1) * 100 + now.getDate();
+      const upcoming = events.find(e => (e.month * 100 + (e.day || 28)) >= todayCode);
+      return { ev: upcoming || events[0], label: "Upcoming date" };
+    }
+
+    function renderYears() {
+      const years = Object.keys(CALENDAR_DATA).map(Number).sort((a, b) => a - b);
+      yearBar.innerHTML = '<span class="year-label">Year:</span>' + years.map(y => {
+        const cnt = CALENDAR_DATA[y].events.length;
+        const active = y === state.year ? "active" : "";
+        return `<button type="button" class="year-btn ${active}" data-year="${y}">${y}<span class="badge-count">${cnt > 0 ? cnt : "soon"}</span></button>`;
+      }).join("");
+    }
+
+    function renderMonths(events) {
+      const counts = {};
+      events.forEach(ev => {
+        counts[ev.month] = (counts[ev.month] || 0) + 1;
+      });
+      monthStrip.innerHTML = MONTHS.map(m => {
+        const cnt = m.id === 0 ? events.length : (counts[m.id] || 0);
+        const active = m.id === state.month ? "active" : "";
+        return `<button type="button" class="month-btn ${active}" data-month="${m.id}" role="tab" aria-selected="${m.id === state.month}">${m.short}<span class="m-cnt">${cnt}</span></button>`;
+      }).join("");
+    }
+
+    function renderCategories() {
+      catChips.innerHTML = CATEGORIES.map(c => {
+        const active = c.id === state.category ? "active" : "";
+        return `<button type="button" class="chip-btn ${active}" data-cat="${c.id}">${c.label}</button>`;
+      }).join("");
+      const regChips = document.getElementById("region-chips");
+      if (regChips) {
+        regChips.innerHTML = REGIONS.map(r => {
+          const active = r.id === state.region ? "active" : "";
+          return `<button type="button" class="chip-btn ${active}" data-region="${r.id}">${r.label}</button>`;
+        }).join("");
+      }
+    }
+
+    function renderKpis(allEvents, filtered) {
+      const majorCount = allEvents.filter(e => e.isMajor).length;
+      document.getElementById("kpi-total").textContent = allEvents.length;
+      document.getElementById("kpi-filtered").textContent = allEvents.length
+        ? `Matching filters: ${filtered.length}`
+        : "Section under preparation";
+      document.getElementById("kpi-major").textContent = majorCount;
+
+      const nearest = findNearestEvent(state.year, allEvents);
+      if (nearest) {
+        document.getElementById("kpi-next").textContent = nearest.ev.dateLabel;
+        document.getElementById("kpi-next-label").textContent = nearest.label;
+        const shortTitle = nearest.ev.title.length > 78
+          ? nearest.ev.title.slice(0, 75) + "…"
+          : nearest.ev.title;
+        document.getElementById("kpi-next-sub").textContent = shortTitle;
+      } else {
+        document.getElementById("kpi-next").textContent = "—";
+        document.getElementById("kpi-next-label").textContent = "Upcoming date";
+        document.getElementById("kpi-next-sub").textContent = "Dates not yet added";
+      }
+    }
+
+    function renderCalendar(allEvents, filtered) {
+      if (!allEvents.length) {
+        resultsMeta.innerHTML = "";
+        calendarRoot.innerHTML = `
+          <div class="empty-state">
+            <h2>${state.year} Calendar</h2>
+            <p>The structure for ${state.year} is ready. Once the list of memorable and anniversary dates is finalized, entries will appear here automatically with the same filters by month, field, region, and milestone status.</p>
+            <button type="button" class="btn-link" id="back-to-2027">Back to 2027</button>
+          </div>
+        `;
+        const backBtn = document.getElementById("back-to-2027");
+        if (backBtn) {
+          backBtn.addEventListener("click", () => {
+            state.year = 2027;
+            renderAll();
+          });
+        }
+        return;
+      }
+
+      resultsMeta.innerHTML = `
+        <div>Showing <strong>${filtered.length}</strong> of ${allEvents.length} events</div>
+        <div>${state.month === 0 ? "Full year " + state.year : MONTHS[state.month].full + " " + state.year}</div>
+      `;
+
+      if (!filtered.length) {
+        calendarRoot.innerHTML = `
+          <div class="empty-state">
+            <h2>No dates match the selected filters</h2>
+            <p>Try clearing some filters or adjusting your search query.</p>
+            <button type="button" class="btn-link" id="empty-reset">Reset filters</button>
+          </div>
+        `;
+        const er = document.getElementById("empty-reset");
+        if (er) er.addEventListener("click", resetFilters);
+        return;
+      }
+
+      // Group by month
+      const groups = new Map();
+      filtered.forEach(ev => {
+        if (!groups.has(ev.month)) groups.set(ev.month, []);
+        groups.get(ev.month).push(ev);
+      });
+
+      let htmlOut = "";
+      for (const [mId, list] of groups.entries()) {
+        const rowsHtml = list.map(ev => {
+          const badges = [];
+          if (ev.isMajor) badges.push('<span class="pill pill-major">Milestone anniversary</span>');
+          const badgesHtml = badges.length ? `<div class="meta-badges">${badges.join("")}</div>` : "";
+          return `
+            <tr>
+              <td class="col-date">${escapeHtml(ev.dateLabel)}</td>
+              <td class="col-title">
+                ${formatEventTitle(ev.title)}
+                ${badgesHtml}
+              </td>
+              <td class="col-cat"><span class="cat-tag">${escapeHtml(CAT_MAP[ev.category] || ev.category)}</span>${ev.region ? `<span class="region-tag">${escapeHtml(REG_MAP[ev.region] || ev.region)}</span>` : ""}</td>
+            </tr>
+          `;
+        }).join("");
+
+        htmlOut += `
+          <section class="month-section" id="month-${mId}">
+            <h2 class="month-heading">${MONTHS[mId].full} ${state.year} <span>${list.length}</span></h2>
+            <table>
+              <thead>
+                <tr>
+                  <th class="col-date">Date</th>
+                  <th class="col-title">Anniversary / Memorable Date</th>
+                  <th class="col-cat">Field</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </section>
+        `;
+      }
+
+      calendarRoot.innerHTML = htmlOut;
+    }
+
+    function resetFilters() {
+      state.month = 0;
+      state.category = "all";
+      state.region = "all";
+      state.onlyMajor = false;
+      state.onlyShortPlan = false;
+      state.query = "";
+      searchInput.value = "";
+      toggleMajor.classList.remove("active");
+      toggleMajor.setAttribute("aria-pressed", "false");
+      renderAll();
+    }
+
+    function renderAll() {
+      const allEvents = CALENDAR_DATA[state.year].events;
+      const filtered = getFilteredEvents(allEvents);
+      renderYears();
+      renderMonths(allEvents);
+      renderCategories();
+      renderKpis(allEvents, filtered);
+      renderCalendar(allEvents, filtered);
+      updateChevrons();
+    }
+
+    // Event delegation
+    yearBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".year-btn");
+      if (!btn) return;
+      state.year = Number(btn.dataset.year);
+      state.month = 0;
+      renderAll();
+    });
+
+    monthStrip.addEventListener("click", (e) => {
+      const btn = e.target.closest(".month-btn");
+      if (!btn) return;
+      state.month = Number(btn.dataset.month);
+      renderAll();
+    });
+
+    catChips.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip-btn");
+      if (!btn) return;
+      state.category = btn.dataset.cat;
+      renderAll();
+    });
+
+    document.getElementById("region-chips").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip-btn");
+      if (!btn) return;
+      state.region = btn.dataset.region;
+      renderAll();
+    });
+
+    searchInput.addEventListener("input", () => {
+      state.query = searchInput.value;
+      renderAll();
+    });
+
+    toggleMajor.addEventListener("click", () => {
+      state.onlyMajor = !state.onlyMajor;
+      toggleMajor.classList.toggle("active", state.onlyMajor);
+      toggleMajor.setAttribute("aria-pressed", String(state.onlyMajor));
+      renderAll();
+    });
+
+    resetBtn.addEventListener("click", resetFilters);
+
+    document.getElementById("print-btn").addEventListener("click", () => {
+      window.print();
+    });
+
+    // Floating Navigation Chevrons
+    const navTop = document.getElementById("nav-top");
+    const navBottom = document.getElementById("nav-bottom");
+
+    function updateChevrons() {
+      const sy = window.scrollY || document.documentElement.scrollTop;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      navTop.classList.toggle("hidden", sy <= 180);
+      navBottom.classList.toggle("hidden", maxScroll <= 120 || sy >= maxScroll - 120);
+    }
+
+    navTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    navBottom.addEventListener("click", () => {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+    });
+
+    window.addEventListener("scroll", updateChevrons, { passive: true });
+    window.addEventListener("resize", updateChevrons, { passive: true });
+
+    renderAll();
+  </script>
+</body>
+</html>

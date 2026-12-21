@@ -78,6 +78,32 @@
       gap: 18px;
     }
 
+    .lang-switch {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      font-weight: 500;
+      color: var(--mute);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-switch strong {
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .lang-switch a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .lang-switch a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     .top-link {
       font-size: 12px;
       letter-spacing: 0.06em;
@@ -716,6 +742,7 @@
       <div class="eyebrow">Русский центр в Бельцах · rc-usarb</div>
       <div class="top-actions">
         <a class="top-link" href="https://slavistica-usarb.github.io/" target="_blank" rel="noopener">Кафедра славистики · slavistica-usarb</a>
+        <span class="lang-switch" aria-label="Язык страницы"><strong aria-current="page">RU</strong> · <a href="index-ro.html">RO</a> · <a href="index-en.html">EN</a></span>
         <button type="button" class="btn-link" id="print-btn">Печать / PDF</button>
       </div>
     </div>
@@ -816,9 +843,9 @@
 
     const REGIONS = [
       { id: "all", label: "Все регионы" },
-      { id: "moldova_romania", label: "Молдова и Румыния" },
+      { id: "world", label: "Мир" },
       { id: "russia", label: "Россия" },
-      { id: "world", label: "Мир" }
+      { id: "moldova_romania", label: "Молдова и Румыния" }
     ];
     const REG_MAP = Object.fromEntries(REGIONS.map(r => [r.id, r.label]));
 
