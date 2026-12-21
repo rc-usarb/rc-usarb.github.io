@@ -486,6 +486,25 @@
       text-align: right;
     }
 
+    .event-line {
+      margin: 0;
+    }
+
+    .event-line + .event-line {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--hair);
+    }
+
+    .event-prefix {
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin-bottom: 6px;
+    }
+
     .cat-tag {
       display: inline-block;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: tabular-nums;
@@ -835,6 +854,21 @@
     const resultsMeta = document.getElementById("results-meta");
     const calendarRoot = document.getElementById("calendar-root");
 
+    function formatEventTitle(raw) {
+      let prefix = "";
+      let body = raw;
+      const pm = body.match(/^(Книги-юбиляры)\s*:\s*(.+)$/i);
+      if (pm) {
+        prefix = `<div class="event-prefix">${escapeHtml(pm[1])}</div>`;
+        body = pm[2];
+      }
+      const parts = body.split(/\s*;\s*/).map(p => p.trim()).filter(Boolean);
+      if (parts.length <= 1) {
+        return prefix + `<p class="event-line">${escapeHtml(body)}</p>`;
+      }
+      return prefix + parts.map(p => `<p class="event-line">${escapeHtml(p)}</p>`).join("");
+    }
+
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, "&amp;")
@@ -978,7 +1012,7 @@
             <tr>
               <td class="col-date">${escapeHtml(ev.dateLabel)}</td>
               <td class="col-title">
-                ${escapeHtml(ev.title)}
+                ${formatEventTitle(ev.title)}
                 ${badgesHtml}
               </td>
               <td class="col-cat"><span class="cat-tag">${escapeHtml(CAT_MAP[ev.category] || ev.category)}</span></td>
